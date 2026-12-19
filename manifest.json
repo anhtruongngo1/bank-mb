@@ -1,0 +1,9 @@
+{
+  "name": "MB Bank",
+  "short_name": "MB Bank",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf2e9",
+  "theme_color": "#fdf2e9",
+  "orientation": "portrait"
+}
