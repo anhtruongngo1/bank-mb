@@ -3,31 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MB Bank UI Clone - Full</title>
+    <title>MB Bank UI Demo</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
         body {
-            background-color: #dbe3f0;
+            background: linear-gradient(135deg, #cfd9ea 0%, #e4eaf5 100%);
             display: flex;
             justify-content: center;
+            align-items: center;
             min-height: 100vh;
+            padding: 12px 0;
         }
         .phone-viewport {
             width: 100%;
             max-width: 414px;
             height: 100vh;
             max-height: 896px;
-            background: #f5f7fb;
+            background: #f6f8fc;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 12px 36px rgba(0,0,0,0.2);
+            border-radius: 36px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+        }
+        @media (max-width: 460px) {
+            body { padding: 0; }
+            .phone-viewport {
+                max-width: 100%;
+                max-height: 100vh;
+                border-radius: 0;
+                box-shadow: none;
+            }
         }
 
         /* ====== SCREEN SYSTEM & SMOOTH TRANSITIONS ====== */
@@ -37,73 +49,62 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: #f5f7fb;
+            background: #f6f8fc;
             overflow-y: auto;
             transition: transform 0.32s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.28s ease;
             will-change: transform;
         }
-        .screen::-webkit-scrollbar {
-            display: none;
-        }
+        .screen::-webkit-scrollbar { display: none; }
+
         .screen.home-screen {
             z-index: 1;
             transform: translateX(0);
-            padding-bottom: 90px;
+            padding-bottom: 104px;
         }
         .screen.home-screen.pushed {
             transform: translateX(-25%);
             opacity: 0.85;
         }
         .screen.notif-screen {
-            z-index: 2;
+            z-index: 10;
             background: #ffffff;
             transform: translateX(100%);
         }
-        .screen.notif-screen.active {
-            transform: translateX(0);
-        }
+        .screen.notif-screen.active { transform: translateX(0); }
         .screen.notif-screen.pushed {
             transform: translateX(-25%);
             opacity: 0.85;
         }
         .screen.detail-screen {
-            z-index: 3;
+            z-index: 20;
             background: #ffffff;
             transform: translateX(100%);
         }
-        .screen.detail-screen.active {
-            transform: translateX(0);
-        }
+        .screen.detail-screen.active { transform: translateX(0); }
 
-        /* ====== 1. HOME SCREEN ====== */
+        /* ====== 1. HERO SECTION (3D BLUE RIBBONS) ====== */
         .hero-section {
-            background: linear-gradient(155deg, #2b6ef2 0%, #1d4ed8 50%, #3b82f6 100%);
-            padding: 16px 16px 36px;
+            background: linear-gradient(160deg, #1b44be 0%, #2457dc 40%, #4b8bf5 78%, #82b5ff 100%);
+            padding: 18px 0 42px;
             position: relative;
             overflow: hidden;
         }
-        .hero-section::before {
-            content: "";
+        /* Layered 3D glossy blue waves matching screenshot */
+        .hero-bg-svg {
             position: absolute;
-            top: 20px; left: -40px;
-            width: 220px; height: 75px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 40px;
-            transform: rotate(12deg);
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
         }
-        .hero-section::after {
-            content: "";
-            position: absolute;
-            top: 90px; right: -30px;
-            width: 160px; height: 90px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 24px;
-            transform: rotate(-10deg);
-        }
+
+        /* Header Bar */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 2px 16px 0;
             position: relative;
             z-index: 2;
             margin-bottom: 18px;
@@ -111,54 +112,55 @@
         .logo {
             display: flex;
             align-items: center;
-            color: white;
+            gap: 7px;
+            color: #ffffff;
             font-weight: 800;
-            font-size: 24px;
-            letter-spacing: 0.5px;
-        }
-        .logo-star {
-            color: #ff2e4d;
-            font-size: 24px;
-            margin-right: 6px;
+            font-size: 26px;
+            letter-spacing: 0.2px;
+            padding-left: 14px;
         }
         .header-icons {
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        .bee-badge { font-size: 24px; margin-right: 2px; }
-        .icon-circle {
-            width: 34px; height: 34px;
-            border-radius: 50%;
+        .bee-mascot {
+            width: 40px;
+            height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 16px;
-            position: relative;
+            cursor: pointer;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.22));
+            transition: transform 0.2s ease;
+        }
+        .bee-mascot:active { transform: scale(0.92) rotate(-6deg); }
+
+        .icon-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(18, 47, 134, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
             cursor: pointer;
             transition: transform 0.15s ease, background 0.15s ease;
         }
         .icon-circle:active {
             transform: scale(0.9);
-            background: rgba(255,255,255,0.2);
+            background: rgba(255, 255, 255, 0.22);
         }
-        .icon-circle.search {
-            background: white;
-            color: #1e3a8a;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-        }
-        .icon-circle .dot {
-            position: absolute;
-            top: 4px; right: 4px;
-            width: 7px; height: 7px;
-            background: #38bdf8;
-            border-radius: 50%;
-        }
+
+        /* Profile + Scrollable Balance Strip */
         .profile-row {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
+            padding-left: 16px;
             position: relative;
             z-index: 2;
         }
@@ -166,97 +168,172 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 78px;
+            width: 92px;
             flex-shrink: 0;
         }
         .avatar-wrap {
             position: relative;
-            width: 58px; height: 58px;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
-            background: #e0f2fe;
-            border: 2px solid rgba(255,255,255,0.85);
+            background: radial-gradient(circle at 50% 35%, #ffffff 0%, #e4f2ff 68%, #c7e2ff 100%);
+            box-shadow: 0 4px 12px rgba(10, 32, 100, 0.22);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #1d4ed8;
-            font-size: 30px;
-            margin-bottom: -6px;
+            margin-bottom: 7px;
+            overflow: visible;
         }
         .avatar-shield {
             position: absolute;
-            top: -2px; left: -2px;
-            background: #10b981;
-            color: white;
-            font-size: 10px;
-            width: 18px; height: 18px;
-            border-radius: 50%;
+            top: -3px;
+            left: -4px;
+            width: 22px;
+            height: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1.5px solid white;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
         }
-        .rank-pill {
-            background: linear-gradient(90deg, #d97706, #f59e0b);
-            color: white;
-            font-size: 9.5px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.6);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        .rank-pill-wrap {
+            position: relative;
             display: flex;
             align-items: center;
-            gap: 3px;
-            white-space: nowrap;
-            z-index: 2;
         }
-        .balance-card {
+        .rank-crown-badge {
+            position: relative;
+            z-index: 3;
+            margin-right: -10px;
+            margin-top: -5px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.28));
+        }
+        .rank-pill {
+            background: linear-gradient(90deg, #b68454 0%, #cfa170 55%, #b88757 100%);
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            padding: 4px 10px 4px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 236, 210, 0.45);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            white-space: nowrap;
+        }
+
+        /* Balance Horizontal Strip (with peeking 2nd card) */
+        .balance-strip {
             flex: 1;
-            background: rgba(15, 42, 128, 0.45);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255,255,255,0.22);
-            border-radius: 16px;
-            padding: 12px 14px;
-            color: white;
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-right: 16px;
+            scrollbar-width: none;
+        }
+        .balance-strip::-webkit-scrollbar { display: none; }
+
+        .balance-card {
+            flex: 0 0 88%;
+            min-width: 244px;
+            scroll-snap-align: start;
+            background: linear-gradient(145deg, rgba(25, 62, 174, 0.66) 0%, rgba(32, 74, 198, 0.56) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            border-radius: 20px;
+            overflow: hidden;
+            color: #ffffff;
+            box-shadow: 0 8px 22px rgba(14, 38, 118, 0.22);
+        }
+        .balance-card-top {
+            padding: 13px 16px 11px;
         }
         .bal-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 12.5px;
-            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.94);
             margin-bottom: 6px;
         }
-        .bal-top i.eye-btn { cursor: pointer; font-size: 15px; }
-        .bal-value { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 10px; }
-        .bal-value span.unit { font-size: 13px; font-weight: 600; }
-        .bal-footer {
+        .bal-top-left {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            border-top: 1px solid rgba(255,255,255,0.12);
-            padding-top: 8px;
-            font-size: 9.5px;
-            font-weight: 600;
-            gap: 6px;
+            gap: 14px;
+            cursor: pointer;
         }
-        .limit-badge {
-            background: #84cc16;
-            color: #064e3b;
-            font-size: 8.5px;
+        .eye-btn {
+            cursor: pointer;
+            color: #63c7f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px;
+            transition: transform 0.15s ease;
+        }
+        .eye-btn:active { transform: scale(0.88); }
+
+        .bal-value {
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.25;
+        }
+        .bal-value span.unit {
+            font-size: 15.5px;
+            font-weight: 700;
+            margin-left: 3px;
+        }
+        .bal-footer {
+            background: rgba(16, 44, 138, 0.34);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 9px 16px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .charge-text {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #7cc4fa;
+            letter-spacing: 0.2px;
+        }
+        .new-santa-badge {
+            position: relative;
+            background: linear-gradient(90deg, #e11d48, #f43f5e);
+            color: #ffffff;
+            font-size: 9px;
             font-weight: 800;
-            padding: 2px 6px;
-            border-radius: 4px;
-            white-space: nowrap;
+            padding: 2px 7px;
+            border-radius: 5px;
+            letter-spacing: 0.4px;
+            line-height: 1.25;
         }
+        .santa-hat {
+            position: absolute;
+            top: -8px;
+            right: -6px;
+            width: 17px;
+            height: 14px;
+            pointer-events: none;
+        }
+
+        /* Second peeking balance card */
+        .balance-card.secondary-card {
+            background: linear-gradient(145deg, rgba(22, 56, 162, 0.62) 0%, rgba(28, 66, 180, 0.54) 100%);
+        }
+
+        /* ====== 2. MAIN WHITE PANEL (QUICK ACTIONS) ====== */
         .main-panel {
-            background: white;
-            border-radius: 26px 26px 22px 22px;
-            margin-top: -18px;
-            padding: 22px 12px 24px;
+            background: #f9fafd;
+            border-radius: 28px 28px 26px 26px;
+            margin-top: -22px;
+            padding: 24px 14px 28px;
             position: relative;
             z-index: 3;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
         }
         .quick-grid {
             display: grid;
@@ -268,207 +345,432 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             cursor: pointer;
+            transition: transform 0.15s ease;
         }
+        .q-item:active { transform: scale(0.95); }
+
         .q-icon {
-            width: 54px; height: 54px;
-            border-radius: 16px;
-            background: #f4f6fb;
+            width: 62px;
+            height: 62px;
+            border-radius: 18px;
+            background: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
-            color: #1e40af;
             position: relative;
+            box-shadow: 0 5px 16px rgba(23, 37, 84, 0.07);
         }
-        .tag-red {
-            position: absolute; top: -8px;
-            background: #e11d48; color: white;
-            font-size: 8.5px; font-weight: 700;
-            padding: 2px 6px; border-radius: 6px; white-space: nowrap;
-        }
-        .tag-blue {
-            position: absolute; top: -8px;
-            background: #e0f2fe; color: #0284c7;
-            font-size: 8.5px; font-weight: 800;
-            padding: 2px 6px; border-radius: 6px; white-space: nowrap;
-        }
-        .q-label { font-size: 12px; color: #1e293b; font-weight: 500; line-height: 1.3; }
-        .chevron-btn {
-            position: absolute; bottom: -14px; left: 50%;
+        .tag-red-bag {
+            position: absolute;
+            top: -10px;
+            left: 50%;
             transform: translateX(-50%);
-            width: 28px; height: 28px;
-            background: #e11d48; color: white;
+            background: linear-gradient(90deg, #dc1c3a, #ef2b48);
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2.5px 7px;
+            border-radius: 5px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            box-shadow: 0 2px 6px rgba(225, 29, 72, 0.35);
+            letter-spacing: 0.2px;
+        }
+        .q-label {
+            font-size: 13.5px;
+            color: #111827;
+            font-weight: 500;
+            line-height: 1.28;
+        }
+        .chevron-btn {
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, #f03857, #dd1f41);
+            color: #ffffff;
             border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 12px;
-            box-shadow: 0 3px 8px rgba(225, 29, 72, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.32);
+            transition: transform 0.2s ease;
+        }
+        .chevron-btn:active { transform: translateX(-50%) scale(0.92); }
+        .chevron-btn.expanded svg { transform: rotate(180deg); }
+        .chevron-btn svg { transition: transform 0.25s ease; }
+
+        .extra-quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            text-align: center;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            margin-top: 0;
+            transition: max-height 0.28s ease, opacity 0.22s ease, margin-top 0.25s ease;
+        }
+        .extra-quick-grid.open {
+            max-height: 120px;
+            opacity: 1;
+            margin-top: 18px;
         }
 
-        /* ====== BANNER CAROUSEL SLIDER (lộ mép 2 bên) ====== */
+        /* ====== 3. BANNER CAROUSEL SLIDER ====== */
         .banner-slider {
             display: flex;
             gap: 12px;
-            padding: 28px 10% 18px;
+            padding: 34px 13% 20px;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
             scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
         }
-        .banner-slider::-webkit-scrollbar {
-            display: none;
-        }
+        .banner-slider::-webkit-scrollbar { display: none; }
+
         .banner-slide {
             flex: 0 0 100%;
             scroll-snap-align: center;
-            border-radius: 18px;
-            padding: 16px;
-            min-height: 138px;
+            border-radius: 20px;
+            height: 174px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+        }
+
+        /* Slide 1 (Left peek): Cultural / Heritage Banner */
+        .slide-heritage {
+            background: linear-gradient(160deg, #f7eedd 0%, #efe1c6 55%, #d6c5a3 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 16px;
+            color: #451a03;
+        }
+        .heritage-ribbon {
+            position: absolute;
+            top: 28px;
+            left: -10px;
+            right: -10px;
+            height: 68px;
+            background: linear-gradient(90deg, #b91c1c 0%, #dc2626 50%, #991b1b 100%);
+            transform: rotate(-11deg);
+            box-shadow: 0 6px 14px rgba(153, 27, 27, 0.35);
+            opacity: 0.92;
+        }
+        .heritage-art {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 250, 240, 0.88);
+            backdrop-filter: blur(4px);
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(180, 83, 9, 0.2);
+        }
+        .heritage-art h4 { font-size: 13px; font-weight: 800; color: #991b1b; margin-bottom: 3px; }
+        .heritage-art p { font-size: 10.5px; color: #57534e; line-height: 1.3; }
+
+        /* Slide 2 (Center Default): MB PRIORITY VISA SIGNATURE */
+        .slide-priority {
+            background:
+                radial-gradient(ellipse 90% 55% at 50% 62%, rgba(226, 232, 240, 0.92) 0%, rgba(148, 163, 184, 0.45) 45%, rgba(15, 23, 42, 0) 76%),
+                linear-gradient(180deg, #0b152c 0%, #1c2d4a 24%, #6a7890 48%, #c7d0dc 64%, #0d162c 68%, #070d1d 100%);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 11px 12px 10px;
+            text-align: center;
+        }
+        .priority-mb-logo {
+            align-self: flex-start;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 1px;
+        }
+        .priority-heading {
+            font-size: 16.5px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            background: linear-gradient(180deg, #ffffff 10%, #cfd8e6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            line-height: 1.15;
+            margin-bottom: 5px;
+        }
+        .priority-subpill {
+            background: rgba(51, 65, 85, 0.62);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: #f1f5f9;
+            font-size: 10px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 9px;
+        }
+        .visa-card-3d {
+            width: 122px;
+            height: 70px;
+            border-radius: 7px;
+            background: linear-gradient(135deg, #1b2d5a 0%, #16254c 52%, #243b70 100%);
+            transform: rotate(7deg) perspective(300px) rotateY(-6deg);
+            box-shadow: 0 10px 18px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255,255,255,0.35);
+            position: relative;
+            overflow: hidden;
+            padding: 7px 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 0.8px solid rgba(203, 213, 225, 0.45);
+            margin-bottom: 4px;
+        }
+        .visa-pattern {
+            position: absolute;
+            right: -12px;
+            top: -8px;
+            width: 68px;
+            height: 68px;
+            opacity: 0.88;
+            pointer-events: none;
+        }
+        .visa-top {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 7.5px;
+            font-weight: 700;
+            color: #e2e8f0;
+            z-index: 2;
+        }
+        .visa-chip-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 2;
+        }
+        .visa-chip {
+            width: 16px;
+            height: 12px;
+            border-radius: 2.5px;
+            background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+            border: 0.5px solid rgba(255,255,255,0.6);
+        }
+        .visa-bottom {
+            display: flex;
+            justify-content: flex-end;
+            align-items: baseline;
+            flex-direction: column;
+            align-self: flex-end;
+            z-index: 2;
+            line-height: 0.9;
+        }
+        .visa-word {
+            font-size: 11px;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+        }
+        .visa-sig {
+            font-size: 4.5px;
+            color: #cbd5e1;
+            font-style: italic;
+        }
+        .priority-cta {
+            position: relative;
+            z-index: 3;
+            background: linear-gradient(180deg, #d7dde6 0%, #aeb7c4 100%);
+            color: #111827;
+            border: none;
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 4.5px 14px;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Slide 3 (Right peek): MB | MIC THẺ SỨC KHỎE */
+        .slide-mic {
+            background: linear-gradient(130deg, #162b92 0%, #1f3fb8 55%, #3b6ff2 100%);
+            color: #ffffff;
+            padding: 14px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-
-        /* Slide 1: MB Priority (bên trái) */
-        .slide-priority {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #334155 100%);
-            color: white;
-            flex-direction: column;
-            justify-content: center;
-            text-align: center;
-        }
-        .slide-priority h3 { font-size: 14px; letter-spacing: 0.5px; margin-bottom: 4px; }
-        .slide-priority p { font-size: 11px; opacity: 0.85; margin-bottom: 10px; }
-        .slide-priority .p-btn {
-            background: white; color: #0f172a; border: none;
-            font-size: 10px; font-weight: 700; padding: 5px 12px; border-radius: 12px;
-            cursor: pointer;
-        }
-
-        /* Slide 2: MB MIC CARE (ở giữa - mặc định) */
-        .slide-mic {
-            background: linear-gradient(125deg, #1d3596 0%, #2548c7 55%, #60a5fa 100%);
-            color: white;
-        }
-        .mic-left { width: 64%; z-index: 2; }
-        .mic-brand { font-size: 10px; font-weight: 700; margin-bottom: 6px; opacity: 0.95; }
-        .mic-title { font-size: 13.5px; font-weight: 800; line-height: 1.2; margin-bottom: 2px; }
-        .mic-sub { font-size: 8.5px; opacity: 0.9; margin-bottom: 6px; }
+        .mic-left { width: 68%; z-index: 2; }
+        .mic-brand { font-size: 10px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; }
+        .mic-title { font-size: 14.5px; font-weight: 800; line-height: 1.2; margin-bottom: 3px; }
+        .mic-sub { font-size: 8.5px; opacity: 0.92; margin-bottom: 7px; letter-spacing: 0.2px; }
         .mic-discount-row {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             margin-bottom: 8px;
         }
         .mic-percent {
-            font-size: 36px;
+            font-size: 40px;
             font-weight: 900;
-            line-height: 0.95;
+            line-height: 0.9;
             color: #dbeafe;
-            letter-spacing: -1px;
+            letter-spacing: -1.5px;
         }
         .mic-note {
             font-size: 8.5px;
             font-weight: 600;
-            line-height: 1.25;
+            line-height: 1.28;
+            color: #e0f2fe;
+        }
+        .mic-fineprint {
+            font-size: 7.5px;
+            opacity: 0.8;
+            margin-bottom: 6px;
         }
         .mic-btn {
-            background: linear-gradient(90deg, #ff3b5c, #e11d48);
-            color: white;
+            background: linear-gradient(90deg, #ff2e55, #d9143c);
+            color: #ffffff;
             border: none;
             font-size: 9.5px;
-            font-weight: 700;
+            font-weight: 800;
             padding: 5px 16px;
             border-radius: 14px;
-            box-shadow: 0 3px 8px rgba(225, 29, 72, 0.35);
+            box-shadow: 0 3px 10px rgba(225, 29, 72, 0.4);
             cursor: pointer;
         }
         .mic-right {
-            width: 36%;
+            width: 32%;
             display: flex;
             justify-content: center;
             align-items: center;
         }
         .mic-shield {
-            width: 78px;
-            height: 90px;
-            background: rgba(255, 255, 255, 0.18);
+            width: 72px;
+            height: 84px;
+            background: rgba(255, 255, 255, 0.16);
             border: 2px solid rgba(255, 255, 255, 0.65);
-            border-radius: 16px 16px 40px 40px;
+            border-radius: 16px 16px 38px 38px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 30px;
-            color: white;
+            font-size: 28px;
+            color: #ffffff;
             backdrop-filter: blur(4px);
         }
 
-        /* Slide 3: Shopee (bên phải) */
-        .slide-shopee {
-            background: linear-gradient(115deg, #e0f2fe 0%, #bfdbfe 45%, #3b82f6 100%);
-            color: #0f172a;
+        /* ====== 4. UTILITIES SECTION ====== */
+        .section-title {
+            padding: 8px 18px 16px;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #111827;
+            letter-spacing: -0.1px;
         }
-        .banner-left { width: 48%; }
-        .b-brand { font-size: 11px; font-weight: 800; color: #1e3a8a; margin-bottom: 12px; }
-        .b-card-visual {
-            background: linear-gradient(135deg, #0f172a, #1d4ed8);
-            color: white; width: 108px; height: 64px; border-radius: 8px;
-            padding: 8px; transform: rotate(-14deg);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.25);
-            display: flex; flex-direction: column; justify-content: space-between;
-            font-size: 9px; font-weight: 700;
+        .util-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px 8px;
+            padding: 0 14px;
+            text-align: center;
         }
-        .banner-right { width: 52%; text-align: right; color: #0f172a; }
-        .b-discount { font-size: 19px; font-weight: 800; color: #1d4ed8; line-height: 1.1; }
-        .b-discount span { color: #ef4444; }
-        .b-shopee { font-size: 14px; font-weight: 800; color: #ee4d2d; margin: 2px 0 4px; }
-        .b-desc { font-size: 10px; color: #1e293b; margin-bottom: 8px; }
-        .b-btn {
-            background: #1e40af; color: white; border: none;
-            font-size: 10px; font-weight: 700; padding: 5px 12px;
-            border-radius: 12px; cursor: pointer;
+        .u-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .u-item:active { transform: scale(0.94); }
+        .u-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .u-label {
+            font-size: 12.5px;
+            color: #1f2937;
+            font-weight: 500;
+            line-height: 1.28;
         }
 
-        .section-title { padding: 0 16px 14px; font-size: 15px; font-weight: 700; color: #111827; }
-        .util-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr);
-            gap: 14px 8px; padding: 0 12px; text-align: center;
-        }
-        .u-icon {
-            width: 50px; height: 50px; border-radius: 14px; margin: 0 auto 6px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        /* ====== 5. FLOATING BOTTOM NAV BAR ====== */
+        .bottom-nav-wrap {
+            position: absolute;
+            bottom: 16px;
+            left: 14px;
+            right: 14px;
+            z-index: 5;
+            pointer-events: none;
         }
         .bottom-nav {
-            position: absolute; bottom: 0; left: 0; width: 100%;
-            background: #1d4ed8;
-            display: flex; justify-content: space-around; align-items: center;
-            padding: 10px 6px 14px;
-            border-radius: 22px 22px 0 0;
-            z-index: 1;
-            transition: opacity 0.2s ease;
+            pointer-events: auto;
+            background: linear-gradient(180deg, #2b5be0 0%, #1d46c7 100%);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 8px 9px;
+            border-radius: 22px;
+            box-shadow: 0 10px 26px rgba(29, 70, 199, 0.36);
+            border: 1px solid rgba(255, 255, 255, 0.14);
         }
         .nav-item {
-            display: flex; flex-direction: column; align-items: center;
-            gap: 4px; color: rgba(255,255,255,0.7); font-size: 11px;
-            cursor: pointer; width: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: rgba(255, 255, 255, 0.68);
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 62px;
+            transition: color 0.15s ease, transform 0.15s ease;
         }
-        .nav-item.active { color: white; font-weight: 600; }
-        .nav-item i { font-size: 18px; }
+        .nav-item:active { transform: scale(0.92); }
+        .nav-item.active {
+            color: #ffffff;
+            font-weight: 600;
+        }
         .qr-center {
-            background: #e0f2fe; color: #0f172a;
-            width: 52px; height: 52px; border-radius: 16px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 24px; margin-top: -18px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.22);
-            border: 3px solid #1d4ed8;
+            background: linear-gradient(135deg, #c3f1ff 0%, #e0e8ff 52%, #f4daff 100%);
+            width: 54px;
+            height: 54px;
+            border-radius: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(10, 28, 92, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+            transition: transform 0.15s ease;
         }
+        .qr-center:active { transform: scale(0.93); }
 
-        /* ====== 2. NOTIFICATION SCREEN ====== */
+        /* ====== 6. NOTIFICATION SCREEN ====== */
         .app-header {
             display: flex;
             align-items: center;
@@ -506,7 +808,6 @@
             padding: 4px;
         }
 
-        /* Tabs */
         .tabs-bar {
             display: flex;
             background: #eef2ff;
@@ -524,9 +825,7 @@
             transition: color 0.2s ease;
             white-space: nowrap;
         }
-        .tab-btn.active {
-            color: #1e3a8a;
-        }
+        .tab-btn.active { color: #1e3a8a; }
         .tab-indicator {
             position: absolute;
             bottom: 0;
@@ -537,7 +836,6 @@
             transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
-        /* Search Bar */
         .search-wrap {
             padding: 12px 16px;
             background: #ffffff;
@@ -559,21 +857,17 @@
         .search-box input::placeholder { color: #94a3b8; }
         .search-box i { color: #64748b; font-size: 17px; }
 
-        /* Tab Panels */
         .tab-content {
             display: none;
             padding: 16px;
             animation: fadeIn 0.22s ease;
         }
-        .tab-content.active {
-            display: block;
-        }
+        .tab-content.active { display: block; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Date Card Container */
         .date-card {
             background: #ffffff;
             border-radius: 10px;
@@ -621,9 +915,7 @@
             flex-shrink: 0;
             transition: opacity 0.2s ease;
         }
-        .unread-dot.read {
-            opacity: 0;
-        }
+        .unread-dot.read { opacity: 0; }
         .notif-body {
             font-size: 13.5px;
             color: #334155;
@@ -646,7 +938,7 @@
             font-size: 14px;
         }
 
-        /* ====== 3. DETAIL SCREEN ====== */
+        /* ====== 7. DETAIL SCREEN ====== */
         .detail-body {
             padding: 18px 16px;
             border-top: 1px solid #f1f5f9;
@@ -672,169 +964,579 @@
     <!-- ==================== 1. HOME SCREEN ==================== -->
     <div class="screen home-screen" id="homeScreen">
         <div class="hero-section">
+            <!-- 3D Glossy Blue Ribbon Waves Background -->
+            <svg class="hero-bg-svg" viewBox="0 0 414 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="pill1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.72"/>
+                        <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.5"/>
+                        <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.25"/>
+                    </linearGradient>
+                    <linearGradient id="pill2" x1="0" y1="0" x2="1" y2="0.8">
+                        <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.58"/>
+                        <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.38"/>
+                        <stop offset="100%" stop-color="#1e40af" stop-opacity="0.15"/>
+                    </linearGradient>
+                    <linearGradient id="pill3" x1="0.2" y1="0" x2="0.8" y2="1">
+                        <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.75"/>
+                        <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.25"/>
+                    </linearGradient>
+                    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+                        <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0a2068" flood-opacity="0.35"/>
+                    </filter>
+                </defs>
+                <!-- Upper diagonal glossy 3D pill behind MB logo -->
+                <rect x="-46" y="42" width="295" height="92" rx="46" transform="rotate(13 90 90)" fill="url(#pill1)" filter="url(#softShadow)"/>
+                <rect x="-40" y="46" width="280" height="24" rx="12" transform="rotate(13 90 90)" fill="rgba(255,255,255,0.16)"/>
+                <!-- Mid glossy overlapping wave -->
+                <rect x="-65" y="138" width="270" height="106" rx="53" transform="rotate(12 70 190)" fill="url(#pill2)" filter="url(#softShadow)"/>
+                <!-- Right soft light-blue 3D arc -->
+                <rect x="215" y="155" width="240" height="120" rx="54" transform="rotate(-14 320 215)" fill="url(#pill3)" filter="url(#softShadow)"/>
+                <!-- Bottom bright highlight -->
+                <ellipse cx="265" cy="285" rx="140" ry="48" fill="rgba(224,242,254,0.45)"/>
+            </svg>
+
+            <!-- Header -->
             <div class="header">
                 <div class="logo">
-                    <i class="fa-solid fa-star logo-star"></i> MB
+                    <!-- Iconic MB Segmented Red Star SVG -->
+                    <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+                        <g fill="#f02849">
+                            <rect x="18" y="3" width="4" height="10" rx="2" transform="rotate(-12 20 8)"/>
+                            <rect x="23" y="5" width="4" height="8.5" rx="2" transform="rotate(24 25 9)"/>
+                            <rect x="26" y="13.5" width="10" height="4" rx="2" transform="rotate(-14 31 15.5)"/>
+                            <rect x="25" y="19.5" width="9.5" height="4" rx="2" transform="rotate(18 29.5 21.5)"/>
+                            <rect x="21" y="25.5" width="4" height="10" rx="2" transform="rotate(-22 23 30.5)"/>
+                            <rect x="14.5" y="24.5" width="4" height="9.5" rx="2" transform="rotate(25 16.5 29)"/>
+                            <rect x="5" y="19" width="10" height="4" rx="2" transform="rotate(-18 10 21)"/>
+                            <rect x="6" y="12.5" width="9.5" height="4" rx="2" transform="rotate(20 10.5 14.5)"/>
+                            <circle cx="20" cy="19.5" r="2.2"/>
+                        </g>
+                    </svg>
+                    <span>MB</span>
                 </div>
+
                 <div class="header-icons">
-                    <span class="bee-badge">🐝</span>
-                    <div class="icon-circle search"><i class="fa-solid fa-magnifying-glass"></i></div>
-                    <!-- Nút chuông liên kết sang màn Thông báo -->
-                    <div class="icon-circle" onclick="openNotifications()" title="Thông báo">
-                        <i class="fa-regular fa-bell"></i>
+                    <!-- Cute 3D MB Bee Mascot SVG -->
+                    <div class="bee-mascot" title="Trợ lý Ong MB">
+                        <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+                            <!-- Wings -->
+                            <ellipse cx="18" cy="14" rx="7" ry="4.5" transform="rotate(-25 18 14)" fill="rgba(224,242,254,0.85)" stroke="#bae6fd" stroke-width="1"/>
+                            <ellipse cx="32" cy="14" rx="7" ry="4.5" transform="rotate(25 32 14)" fill="rgba(224,242,254,0.85)" stroke="#bae6fd" stroke-width="1"/>
+                            <!-- Body -->
+                            <ellipse cx="26" cy="27" rx="12" ry="10.5" fill="#fbbf24" stroke="#1e293b" stroke-width="1.4"/>
+                            <!-- Stripes -->
+                            <path d="M17 21.5c4 3 11 3.5 18.5 1" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M16 28.5c5 3 13 3.5 20.5 0.5" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M21 34.5c4 1.5 9 1.5 13-0.5" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+                            <!-- Cute Head -->
+                            <circle cx="23" cy="21" r="8.5" fill="#fde68a" stroke="#1e293b" stroke-width="1.3"/>
+                            <!-- Cap / Antenna -->
+                            <path d="M19 13.5c-1-3-3-4-4-4" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+                            <circle cx="14.5" cy="9.5" r="1.8" fill="#1e293b"/>
+                            <path d="M26 13c1-3 2.5-4 4-4" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+                            <circle cx="30.5" cy="9" r="1.8" fill="#1e293b"/>
+                            <!-- Eyes & Smile -->
+                            <circle cx="20.2" cy="20.2" r="1.6" fill="#0f172a"/>
+                            <circle cx="26.2" cy="20.2" r="1.6" fill="#0f172a"/>
+                            <circle cx="20.7" cy="19.6" r="0.5" fill="#ffffff"/>
+                            <circle cx="26.7" cy="19.6" r="0.5" fill="#ffffff"/>
+                            <path d="M21 23.8c1.2 1.3 3.2 1.3 4.4 0" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round"/>
+                            <!-- Cheeks -->
+                            <circle cx="17.8" cy="22.4" r="1.4" fill="#fb7185" fill-opacity="0.65"/>
+                            <circle cx="28.6" cy="22.4" r="1.4" fill="#fb7185" fill-opacity="0.65"/>
+                            <!-- Waving hand -->
+                            <path d="M14.5 25.5L9.5 22" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+                        </svg>
                     </div>
-                    <div class="icon-circle">
-                        <i class="fa-solid fa-bars"></i>
-                        <span class="dot"></span>
+
+                    <!-- AI Search Sparkle Icon -->
+                    <div class="icon-circle" title="Tìm kiếm thông minh">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15.5 15.5L20 20"/>
+                            <path d="M16.5 12a5.5 5.5 0 1 1-5.5-5.5"/>
+                            <path d="M16.5 3.5l.8 2.4 2.4.8-2.4.8-.8 2.4-.8-2.4-2.4-.8 2.4-.8.8-2.4z" fill="#ffffff" stroke="none"/>
+                        </svg>
+                    </div>
+
+                    <!-- Notification Bell (Opens Notifications Screen) -->
+                    <div class="icon-circle" onclick="openNotifications()" title="Thông báo">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                    </div>
+
+                    <!-- Menu Hamburger -->
+                    <div class="icon-circle" title="Menu">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round">
+                            <line x1="4" y1="6.5" x2="20" y2="6.5"/>
+                            <line x1="4" y1="12" x2="20" y2="12"/>
+                            <line x1="4" y1="17.5" x2="20" y2="17.5"/>
+                        </svg>
                     </div>
                 </div>
             </div>
 
+            <!-- Profile Avatar + Balance Cards Strip -->
             <div class="profile-row">
                 <div class="avatar-col">
                     <div class="avatar-wrap">
-                        <div class="avatar-shield"><i class="fa-solid fa-check"></i></div>
-                        <i class="fa-solid fa-user-tie"></i>
+                        <!-- Metallic Silver Shield with 3 dots -->
+                        <div class="avatar-shield">
+                            <svg width="20" height="22" viewBox="0 0 24 26" fill="none">
+                                <defs>
+                                    <linearGradient id="shieldMetal" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#e2e8f0"/>
+                                        <stop offset="50%" stop-color="#94a3b8"/>
+                                        <stop offset="100%" stop-color="#64748b"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M12 1.5L21 5v7c0 5.8-3.8 10.5-9 12.5C6.8 22.5 3 17.8 3 12V5l9-3.5z" fill="url(#shieldMetal)" stroke="#f8fafc" stroke-width="1.2"/>
+                                <circle cx="8.2" cy="11.5" r="1.2" fill="#ffffff"/>
+                                <circle cx="12" cy="11.5" r="1.2" fill="#ffffff"/>
+                                <circle cx="15.8" cy="11.5" r="1.2" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <!-- User Silhouette SVG -->
+                        <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="17" r="8.2" fill="#1d3c9e"/>
+                            <path d="M9.5 41.5c1.5-8.2 7.2-12.5 14.5-12.5s13 4.3 14.5 12.5" fill="#1d3c9e"/>
+                            <path d="M20.5 29.3L24 34l3.5-4.7" fill="#ffffff"/>
+                        </svg>
                     </div>
-                    <div class="rank-pill"><i class="fa-solid fa-crown"></i> NÂNG HẠNG</div>
+
+                    <div class="rank-pill-wrap">
+                        <div class="rank-crown-badge">
+                            <svg width="24" height="22" viewBox="0 0 28 24" fill="none">
+                                <!-- Crown -->
+                                <path d="M3 16L1 7l6.5 4L11 5l3.5 6L21 7l-2 9H3z" fill="#f5c377" stroke="#b45309" stroke-width="0.8"/>
+                                <!-- Emerald gem shield -->
+                                <path d="M15 8l7 2.5v4.5c0 3.6-2.5 6.4-7 7.8-4.5-1.4-7-4.2-7-7.8v-4.5L15 8z" fill="#0d5e58" stroke="#fef3c7" stroke-width="1.2"/>
+                                <path d="M15 11.5l1.6 3-1.6 2.5-1.6-2.5 1.6-3z" fill="#fef08a"/>
+                            </svg>
+                        </div>
+                        <div class="rank-pill">NÂNG HẠNG</div>
+                    </div>
                 </div>
 
-                <div class="balance-card">
-                    <div class="bal-top">
-                        <span>Tổng số dư VND &nbsp;<i class="fa-solid fa-chevron-right" style="font-size:10px;"></i></span>
-                        <i class="fa-regular fa-eye eye-btn" id="eyeBtn" onclick="toggleBalance()"></i>
+                <!-- Scrollable Balance Cards -->
+                <div class="balance-strip">
+                    <!-- Main Card -->
+                    <div class="balance-card">
+                        <div class="balance-card-top">
+                            <div class="bal-top">
+                                <div class="bal-top-left" onclick="openNotifications()">
+                                    <span>Tổng số dư VND</span>
+                                    <svg width="7" height="12" viewBox="0 0 8 14" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1.5 1.5L6.5 7l-5 5.5"/>
+                                    </svg>
+                                </div>
+                                <div class="eye-btn" id="eyeBtn" onclick="toggleBalance()" title="Ẩn / Hiện số dư">
+                                    <!-- Eye Slash Icon (default visible balance) -->
+                                    <svg id="eyeIconSvg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                                        <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                                        <line x1="2" y1="2" x2="22" y2="22"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="bal-value">
+                                <span id="balAmount">10,220,514</span><span class="unit">VND</span>
+                            </div>
+                        </div>
+                        <div class="bal-footer">
+                            <span class="charge-text">TRẠM SẠC TÀI CHÍNH</span>
+                            <span class="new-santa-badge">
+                                NEW
+                                <svg class="santa-hat" viewBox="0 0 24 20" fill="none">
+                                    <path d="M3 14C6 5 14 2 20 8c-2 2-5 5-5 6H3z" fill="#dc2626"/>
+                                    <rect x="2" y="13" width="14" height="4" rx="2" fill="#ffffff"/>
+                                    <circle cx="20.5" cy="9.2" r="2.6" fill="#ffffff"/>
+                                </svg>
+                            </span>
+                        </div>
                     </div>
-                    <div class="bal-value">
-                        <span id="balAmount">*** ***</span> <span class="unit">VND</span>
-                    </div>
-                    <div class="bal-footer">
-                        <span>BẠN ĐƯỢC CẤP ĐỂ CHI TIÊU</span>
-                        <span class="limit-badge">ĐẾN 60TR</span>
+
+                    <!-- Second Peeking Card -->
+                    <div class="balance-card secondary-card">
+                        <div class="balance-card-top">
+                            <div class="bal-top">
+                                <span>Tài khoản thẻ</span>
+                            </div>
+                            <div class="bal-value" style="font-size:18px; margin-top:4px;">
+                                Bắt đầu ngay
+                            </div>
+                        </div>
+                        <div class="bal-footer">
+                            <span class="charge-text">MỞ THẺ ONLINE</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- ==================== QUICK ACTIONS PANEL ==================== -->
         <div class="main-panel">
             <div class="quick-grid">
-                <div class="q-item">
-                    <div class="q-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
-                    <div class="q-label">Chuyển tiền</div>
-                </div>
-                <div class="q-item">
-                    <div class="q-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-                    <div class="q-label">Nạp tiền<br>điện thoại</div>
-                </div>
+                <!-- 1. Chuyển tiền -->
                 <div class="q-item">
                     <div class="q-icon">
-                        <span class="tag-red">TÀI LỘC</span>
-                        <i class="fa-solid fa-piggy-bank"></i>
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#182a88" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6.5 9.5A8.5 8.5 0 0 1 21 10.5"/>
+                            <path d="M21.5 18.5A8.5 8.5 0 0 1 7 17.5"/>
+                            <polyline points="5.5 6.5 6.5 9.8 9.8 9.2"/>
+                            <polyline points="22.5 21.5 21.5 18.2 18.2 18.8"/>
+                            <path d="M14 9.8v8.4"/>
+                            <path d="M16.2 11.7c0-1-1-1.7-2.2-1.7s-2.2.7-2.2 1.7c0 1.2 1.2 1.6 2.2 1.9 1 .3 2.2.7 2.2 1.9 0 1.1-1 1.8-2.2 1.8s-2.2-.7-2.2-1.8"/>
+                        </svg>
+                    </div>
+                    <div class="q-label">Chuyển tiền</div>
+                </div>
+
+                <!-- 2. Nạp tiền điện thoại -->
+                <div class="q-item">
+                    <div class="q-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#182a88" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 22H9a2.2 2.2 0 0 1-2.2-2.2V7.2A2.2 2.2 0 0 1 9 5h7.5a2.2 2.2 0 0 1 2.2 2.2v5"/>
+                            <line x1="11.5" y1="8.2" x2="14" y2="8.2"/>
+                            <circle cx="18.2" cy="18.5" r="4.6"/>
+                            <line x1="18.2" y1="16.3" x2="18.2" y2="20.7"/>
+                            <line x1="16" y1="18.5" x2="20.4" y2="18.5"/>
+                        </svg>
+                    </div>
+                    <div class="q-label">Nạp tiền<br>điện thoại</div>
+                </div>
+
+                <!-- 3. Tiền gửi (with TÀI LỘC badge) -->
+                <div class="q-item">
+                    <div class="q-icon">
+                        <span class="tag-red-bag">
+                            <svg width="9" height="10" viewBox="0 0 16 18" fill="#ffffff">
+                                <path d="M5.5 2h5L9.5 4.8h-3L5.5 2z"/>
+                                <path d="M4.8 5.8h6.4c2.4 1.6 3.5 4.2 3.2 7.2-.3 2.3-2 3.5-6.4 3.5S1.9 15.3 1.6 13c-.3-3 .8-5.6 3.2-7.2z"/>
+                            </svg>
+                            TÀI LỘC
+                        </span>
+                        <svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="#182a88" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 13.5c0-3.8-3.3-6.5-7.6-6.5-3.9 0-6.8 2.4-7.2 5.6L4.5 13.4v2.8l2 .8c.6 1.5 1.7 2.7 3.1 3.4V22h2.4v-1.2h3.4V22h2.4v-1.7c1.9-1.1 3.2-3.1 3.2-5.4"/>
+                            <path d="M21 12.2c1.2-.2 2.2.6 2.2 1.7 0 .8-.5 1.4-1.2 1.5"/>
+                            <path d="M11.8 10.3h3.2"/>
+                            <circle cx="9.6" cy="12.5" r="0.8" fill="#182a88" stroke="none"/>
+                        </svg>
                     </div>
                     <div class="q-label">Tiền gửi</div>
                 </div>
+
+                <!-- 4. Vay nhanh -->
                 <div class="q-item">
                     <div class="q-icon">
-                        <span class="tag-blue">NHƯ GIÓ</span>
-                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <svg width="29" height="29" viewBox="0 0 28 28" fill="none" stroke="#182a88" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="15.5" cy="10.2" r="4.5"/>
+                            <path d="M15.5 8v4.4"/>
+                            <path d="M16.8 9.1c0-.6-.6-1-1.3-1s-1.3.4-1.3 1c0 .7.8.9 1.3 1.1.5.2 1.3.4 1.3 1.1 0 .6-.6 1-1.3 1s-1.3-.4-1.3-1"/>
+                            <path d="M5.5 17.8h4.2l2.4 1.2h4.2c1 0 1.7-.7 1.7-1.4 0-.7-.6-1.2-1.4-1.2h-2.8"/>
+                            <path d="M5.5 21.2l5.8 1.2c1 .2 2.1.1 3.1-.3l6.6-2.7c.9-.4 1.3-1.2 1-2-.3-.7-1.1-1-2-.7l-3.6 1.3"/>
+                        </svg>
                     </div>
                     <div class="q-label">Vay nhanh</div>
                 </div>
             </div>
-            <div class="chevron-btn"><i class="fa-solid fa-angles-down"></i></div>
-        </div>
 
-        <!-- Banner Slider (lộ mép 2 bên) -->
-        <div class="banner-slider" id="bannerSlider">
-            <!-- Slide 1 (bên trái) -->
-            <div class="banner-slide slide-priority">
-                <div style="font-size:10px; opacity:0.8; margin-bottom:4px;">★ MB</div>
-                <h3>MB PRIORITY VISA SIGNATURE</h3>
-                <p>Miễn phí phòng chờ cho chủ thẻ và người thân</p>
-                <button class="p-btn">MỞ THẺ NGAY ▶</button>
+            <!-- Collapsible Extra Shortcuts (when clicking red chevron) -->
+            <div class="extra-quick-grid" id="extraQuickGrid">
+                <div class="q-item">
+                    <div class="q-icon">
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#182a88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="3" width="16" height="18" rx="2"/>
+                            <line x1="8" y1="8" x2="16" y2="8"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                            <line x1="8" y1="16" x2="12" y2="16"/>
+                        </svg>
+                    </div>
+                    <div class="q-label">Thanh toán<br>hóa đơn</div>
+                </div>
+                <div class="q-item">
+                    <div class="q-icon">
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#182a88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="5" width="20" height="14" rx="2"/>
+                            <line x1="2" y1="10" x2="22" y2="10"/>
+                        </svg>
+                    </div>
+                    <div class="q-label">Dịch vụ thẻ</div>
+                </div>
+                <div class="q-item">
+                    <div class="q-icon">
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#182a88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"/>
+                        </svg>
+                    </div>
+                    <div class="q-label">Bảo hiểm</div>
+                </div>
+                <div class="q-item">
+                    <div class="q-icon">
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#182a88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            <polyline points="17 6 23 6 23 12"/>
+                        </svg>
+                    </div>
+                    <div class="q-label">Đầu tư</div>
+                </div>
             </div>
 
-            <!-- Slide 2 (ở giữa - nổi bật mặc định) -->
+            <!-- Red Double-Chevron Toggle Button -->
+            <div class="chevron-btn" id="expandBtn" onclick="toggleQuickExtra()" title="Mở rộng tiện ích">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 7 12 13 18 7"/>
+                    <polyline points="6 13 12 19 18 13"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ==================== BANNER CAROUSEL ==================== -->
+        <div class="banner-slider" id="bannerSlider">
+            <!-- Slide 1 (Left peek): Cultural Art Banner -->
+            <div class="banner-slide slide-heritage">
+                <div class="heritage-ribbon"></div>
+                <div class="heritage-art">
+                    <h4>DẤU ẤN HÀO HÙNG VIỆT NAM</h4>
+                    <p>Khám phá bộ sưu tập thẻ phiên bản đặc biệt cùng MB Bank</p>
+                </div>
+            </div>
+
+            <!-- Slide 2 (Center Default): MB PRIORITY VISA SIGNATURE -->
+            <div class="banner-slide slide-priority">
+                <div class="priority-mb-logo">
+                    <svg width="13" height="13" viewBox="0 0 40 40" fill="none">
+                        <g fill="#f02849">
+                            <rect x="18" y="3" width="4" height="10" rx="2" transform="rotate(-12 20 8)"/>
+                            <rect x="26" y="13.5" width="10" height="4" rx="2" transform="rotate(-14 31 15.5)"/>
+                            <rect x="21" y="25.5" width="4" height="10" rx="2" transform="rotate(-22 23 30.5)"/>
+                            <rect x="5" y="19" width="10" height="4" rx="2" transform="rotate(-18 10 21)"/>
+                            <rect x="6" y="12.5" width="9.5" height="4" rx="2" transform="rotate(20 10.5 14.5)"/>
+                        </g>
+                    </svg>
+                    <span>MB</span>
+                </div>
+                <div class="priority-heading">MB PRIORITY VISA SIGNATURE</div>
+                <div class="priority-subpill">Miễn phí phòng chờ cho chủ thẻ và người thân</div>
+
+                <!-- 3D Visa Signature Card -->
+                <div class="visa-card-3d">
+                    <!-- Geometric Starburst Mosaic -->
+                    <svg class="visa-pattern" viewBox="0 0 80 80" fill="none">
+                        <g stroke="#e2e8f0" stroke-width="1.3" fill="rgba(226,232,240,0.22)">
+                            <polygon points="40,4 46,24 64,12 52,30 74,34 54,42 68,58 48,50 44,72 36,52 18,62 28,44 8,38 28,32 16,14 34,24"/>
+                            <polygon points="40,16 44,30 56,22 48,34 62,38 48,43 56,54 44,47 40,60 36,47 24,54 32,43 18,38 32,34 24,22 36,30" fill="#f8fafc" fill-opacity="0.35"/>
+                            <circle cx="40" cy="38" r="5" fill="#ffffff"/>
+                        </g>
+                    </svg>
+                    <div class="visa-top">
+                        <span>★ MB</span>
+                        <span style="opacity:0.65; font-size:5.5px; letter-spacing:0.6px;">| PRIORITY</span>
+                    </div>
+                    <div class="visa-chip-row">
+                        <div class="visa-chip"></div>
+                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round">
+                            <path d="M6 12a6 6 0 0 1 6-6"/>
+                            <path d="M10 12a2 2 0 0 1 2-2"/>
+                        </svg>
+                    </div>
+                    <div class="visa-bottom">
+                        <span class="visa-word">VISA</span>
+                        <span class="visa-sig">Signature</span>
+                    </div>
+                </div>
+
+                <button class="priority-cta">MỞ THẺ NGAY <span style="font-size:8px;">▶</span></button>
+            </div>
+
+            <!-- Slide 3 (Right peek): MB | MIC THẺ SỨC KHỎE -->
             <div class="banner-slide slide-mic">
                 <div class="mic-left">
                     <div class="mic-brand"><span style="color:#ff3b5c;">★</span> MB &nbsp;|&nbsp; <span style="color:#93c5fd;">MIC</span></div>
                     <div class="mic-title">THẺ SỨC KHỎE MIC CARE</div>
                     <div class="mic-sub">BỚT LO VIỆN PHÍ - AN TÂM SỐNG KHỎE</div>
                     <div class="mic-discount-row">
-                        <span class="mic-percent">15<span style="font-size:18px;">%</span></span>
+                        <span class="mic-percent">15<span style="font-size:20px;">%</span></span>
                         <div class="mic-note">
                             <span style="font-size:10px; font-weight:800;">GIẢM</span><br>
                             ƯU ĐÃI ĐẶC BIỆT<br>ĐẾN HẾT 31.12.2026
                         </div>
                     </div>
+                    <div class="mic-fineprint">*Áp dụng cho hợp đồng mới</div>
                     <button class="mic-btn">MUA NGAY</button>
                 </div>
                 <div class="mic-right">
-                    <div class="mic-shield"><i class="fa-solid fa-bullhorn"></i></div>
-                </div>
-            </div>
-
-            <!-- Slide 3 (bên phải) -->
-            <div class="banner-slide slide-shopee">
-                <div class="banner-left">
-                    <div class="b-brand"><span style="color:#ff2e4d;">★</span> MB | VISA</div>
-                    <div class="b-card-visual">
-                        <span>MB</span>
-                        <span style="text-align:right;">VISA</span>
-                    </div>
-                </div>
-                <div class="banner-right">
-                    <div class="b-discount">Giảm <span>500K</span></div>
-                    <div class="b-shopee">tại Shopee</div>
-                    <div class="b-desc">Khi thanh toán bằng thẻ MB Visa</div>
-                    <button class="b-btn">Xem chi tiết</button>
+                    <div class="mic-shield"><i class="fa-solid fa-shield-heart"></i></div>
                 </div>
             </div>
         </div>
 
+        <!-- ==================== MUA SẮM - GIẢI TRÍ - ĐẦU TƯ ==================== -->
         <div class="section-title">Mua sắm - Giải trí - Đầu tư</div>
         <div class="util-grid">
-            <div class="q-item">
-                <div class="u-icon" style="background:#fff1f2; color:#dc2626;"><i class="fa-solid fa-ticket"></i></div>
-                <div class="q-label">Vua Xổ Số</div>
+            <!-- 1. Vua Xổ Số -->
+            <div class="u-item">
+                <div class="u-icon">
+                    <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                        <circle cx="28" cy="26" r="17" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+                        <circle cx="22" cy="21" r="6" fill="#2563eb"/>
+                        <text x="22" y="23.5" text-anchor="middle" fill="#fff" font-size="7" font-weight="800">8</text>
+                        <circle cx="33" cy="18" r="6.5" fill="#dc2626"/>
+                        <text x="33" y="20.8" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="800">9</text>
+                        <circle cx="31" cy="29" r="5.5" fill="#eab308"/>
+                        <text x="31" y="31.5" text-anchor="middle" fill="#78350f" font-size="6.5" font-weight="800">6</text>
+                        <path d="M10 34c8 5.5 28 5.5 36 0l-2 7c-9 5-23 5-32 0l-2-7z" fill="#dc2626"/>
+                        <text x="28" y="40.5" text-anchor="middle" fill="#ffffff" font-size="6.2" font-weight="800" letter-spacing="0.3">VUA XỔ SỐ</text>
+                    </svg>
+                </div>
+                <div class="u-label">Vua Xổ Số</div>
             </div>
-            <div class="q-item">
-                <div class="u-icon" style="background:#fee2e2; color:#e11d48; font-weight:800; font-size:13px;">SMS</div>
-                <div class="q-label">Vé số Vietlott</div>
+
+            <!-- 2. Vé số Vietlott -->
+            <div class="u-item">
+                <div class="u-icon">
+                    <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                        <circle cx="28" cy="28" r="22" fill="#dc2626"/>
+                        <text x="28" y="22.5" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="700" font-style="italic">Vietlott</text>
+                        <rect x="11.5" y="25.5" width="33" height="15" rx="7.5" fill="#ffffff"/>
+                        <text x="28" y="36.2" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="900">SMS</text>
+                    </svg>
+                </div>
+                <div class="u-label">Vé số Vietlott</div>
             </div>
-            <div class="q-item">
-                <div class="u-icon" style="background:#6d28d9; color:white;"><i class="fa-solid fa-gamepad"></i></div>
-                <div class="q-label">IRIS – Thẻ<br>Game 365</div>
+
+            <!-- 3. Data 4G / Nạp tiền -->
+            <div class="u-item">
+                <div class="u-icon" style="background: linear-gradient(180deg, #ffffff 55%, #dbeafe 100%);">
+                    <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                        <text x="28" y="18.5" text-anchor="middle" fill="#0284c7" font-size="9" font-weight="800">vinaphone</text>
+                        <text x="28" y="31.5" text-anchor="middle" fill="#f59e0b" font-size="11.5" font-weight="900">4G</text>
+                        <text x="28" y="42.5" text-anchor="middle" fill="#1d4ed8" font-size="8.8" font-weight="800">mobifone</text>
+                    </svg>
+                </div>
+                <div class="u-label">Data 4G/<br>Nạp tiền</div>
             </div>
-            <div class="q-item">
-                <div class="u-icon" style="background:#e0f2fe; color:#0284c7;"><i class="fa-solid fa-plane-departure"></i></div>
-                <div class="q-label">Vé máy bay</div>
+
+            <!-- 4. Vé Máy Bay Số -->
+            <div class="u-item">
+                <div class="u-icon" style="background: linear-gradient(145deg, #06b6d4 0%, #0284c7 55%, #0369a1 100%);">
+                    <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                        <path d="M6 34c8-4 18-3 36-9" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M10 38c9-3 19-2 30-6" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M39 14.5c1.1-.4 1.8.4 1.2 1.4l-6.8 6.8 3.6 11.2-2.6 2-5.4-8.8-6.4 4.8.8 4.4-2.1 1.5-2.7-4.7-4.7-2.7 1.5-2.1 4.4.8 4.8-6.4-8.8-5.4 2-2.6 11.2 3.6 6.8-6.8c.5-.5 1.1-.8 1.6-.9z" fill="#facc15"/>
+                    </svg>
+                </div>
+                <div class="u-label">Vé Máy Bay<br>Số</div>
             </div>
-            <div class="q-item">
-                <div class="u-icon" style="background:#7e22ce; color:white;"><i class="fa-solid fa-bolt"></i></div>
-                <div class="q-label">Nạp ĐT</div>
+
+            <!-- Row 2 -->
+            <!-- 5. Vé máy bay -->
+            <div class="u-item">
+                <div class="u-icon" style="background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);">
+                    <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                        <path d="M38 11c1.2-.5 2 .4 1.3 1.5l-7 7.2 4.2 12-2.8 2.2-6-9.5-6.8 5.2.9 4.6-2.2 1.6-2.9-5-5-2.9 1.6-2.2 4.6.9 5.2-6.8-9.5-6 2.2-2.8 12 4.2 7.2-7z" fill="#2563eb"/>
+                    </svg>
+                </div>
+                <div class="u-label">Vé máy bay</div>
             </div>
-            <div class="q-item">
-                <div class="u-icon" style="background:#5b21b6; color:white; font-weight:800; font-size:14px;">4G</div>
-                <div class="q-label">Data 4G</div>
+
+            <!-- 6. Data 4G -->
+            <div class="u-item">
+                <div class="u-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #5b21b6 100%);">
+                    <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                        <text x="24" y="31" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="900" font-style="italic">4G</text>
+                    </svg>
+                </div>
+                <div class="u-label">Data 4G</div>
             </div>
-            <div class="q-item">
-                <div class="u-icon" style="background:#1d4ed8; color:white;"><i class="fa-solid fa-receipt"></i></div>
-                <div class="q-label">Hóa đơn</div>
+
+            <!-- 7. Golden -->
+            <div class="u-item">
+                <div class="u-icon" style="background: radial-gradient(circle at 50% 45%, #3b2656 0%, #17153b 70%, #09081a 100%);">
+                    <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                        <path d="M8 24a16 16 0 0 1 32 0" stroke="#fbbf24" stroke-width="2" fill="none" stroke-opacity="0.7"/>
+                        <text x="24" y="29" text-anchor="middle" fill="#fde047" font-size="11.5" font-weight="800">golden</text>
+                    </svg>
+                </div>
+                <div class="u-label">Golden Gate</div>
             </div>
-            <div class="q-item">
-                <div class="u-icon" style="background:#f1f5f9; color:#334155;"><i class="fa-solid fa-qrcode"></i></div>
-                <div class="q-label">Xem thêm</div>
+
+            <!-- 8. Xem thêm -->
+            <div class="u-item">
+                <div class="u-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1e3a8a" stroke-width="2">
+                        <rect x="4" y="4" width="8" height="8" rx="2"/>
+                        <rect x="16" y="4" width="8" height="8" rx="2"/>
+                        <rect x="4" y="16" width="8" height="8" rx="2"/>
+                        <rect x="16" y="16" width="8" height="8" rx="2"/>
+                    </svg>
+                </div>
+                <div class="u-label">Xem thêm</div>
             </div>
         </div>
     </div>
 
-    <!-- Bottom Nav của Trang chủ -->
-    <div class="bottom-nav" id="bottomNav">
-        <div class="nav-item active"><i class="fa-solid fa-house"></i><span>Trang chủ</span></div>
-        <div class="nav-item"><i class="fa-regular fa-credit-card"></i><span>Thẻ</span></div>
-        <div class="qr-center"><i class="fa-solid fa-qrcode"></i></div>
-        <div class="nav-item"><i class="fa-solid fa-gift"></i><span>Ưu đãi</span></div>
-        <div class="nav-item"><i class="fa-solid fa-table-cells-large"></i><span>Thêm</span></div>
+    <!-- ==================== FLOATING BOTTOM NAV ==================== -->
+    <div class="bottom-nav-wrap" id="bottomNav">
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="setActiveNav(this)">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.1 2.7a1.5 1.5 0 0 1 1.8 0l7.5 6a1.5 1.5 0 0 1 .6 1.2v9.6a1.5 1.5 0 0 1-1.5 1.5h-4.5v-5.5a1.5 1.5 0 0 0-1.5-1.5h-3a1.5 1.5 0 0 0-1.5 1.5V21H4.5A1.5 1.5 0 0 1 3 19.5V9.9a1.5 1.5 0 0 1 .6-1.2l7.5-6z"/>
+                </svg>
+                <span>Trang chủ</span>
+            </div>
+
+            <div class="nav-item" onclick="setActiveNav(this)">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="6" width="16" height="12" rx="2.5"/>
+                    <line x1="3" y1="10.5" x2="19" y2="10.5"/>
+                    <path d="M19 8.5h1.2A1.8 1.8 0 0 1 22 10.3v6.4a2.3 2.3 0 0 1-2.3 2.3H8"/>
+                </svg>
+                <span>Thẻ</span>
+            </div>
+
+            <!-- Center Iridescent QR Button -->
+            <div class="qr-center" title="Quét mã QR">
+                <svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="#172554" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Outer scanner brackets -->
+                    <path d="M4 10V6.5A2.5 2.5 0 0 1 6.5 4H10"/>
+                    <path d="M22 4h3.5A2.5 2.5 0 0 1 28 6.5V10"/>
+                    <path d="M28 22v3.5a2.5 2.5 0 0 1-2.5 2.5H22"/>
+                    <path d="M10 28H6.5A2.5 2.5 0 0 1 4 25.5V22"/>
+                    <!-- Inner QR squares -->
+                    <rect x="8.5" y="8.5" width="5.5" height="5.5" rx="1.2"/>
+                    <rect x="18" y="8.5" width="5.5" height="5.5" rx="1.2"/>
+                    <rect x="8.5" y="18" width="5.5" height="5.5" rx="1.2"/>
+                    <path d="M18 18h2.5v2.5"/>
+                    <path d="M21 21l2.5 2.5"/>
+                    <path d="M18 23.5v-2"/>
+                </svg>
+            </div>
+
+            <div class="nav-item" onclick="setActiveNav(this)">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3.5" y="8.5" width="17" height="4" rx="1"/>
+                    <path d="M5 12.5v7a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-7"/>
+                    <line x1="12" y1="8.5" x2="12" y2="21"/>
+                    <path d="M12 8.5H8.5a2.2 2.2 0 1 1 0-4.4C11 4.1 12 8.5 12 8.5z"/>
+                    <path d="M12 8.5h3.5a2.2 2.2 0 1 0 0-4.4C13 4.1 12 8.5 12 8.5z"/>
+                </svg>
+                <span>Ưu đãi</span>
+            </div>
+
+            <div class="nav-item" onclick="setActiveNav(this)">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="7.5" cy="7.5" r="2.6"/>
+                    <circle cx="16.5" cy="7.5" r="2.6"/>
+                    <circle cx="7.5" cy="16.5" r="2.6"/>
+                    <circle cx="16.5" cy="16.5" r="2.6"/>
+                </svg>
+                <span>Thêm</span>
+            </div>
+        </div>
     </div>
 
     <!-- ==================== 2. NOTIFICATION SCREEN ==================== -->
@@ -844,7 +1546,7 @@
                 <div class="back-btn" onclick="closeNotifications()"><i class="fa-solid fa-chevron-left"></i></div>
                 <div class="app-header-title">Thông báo</div>
             </div>
-            <div class="settings-btn"><i class="fa-solid fa-hexagon-nodes"></i></div>
+            <div class="settings-btn"><i class="fa-solid fa-gear"></i></div>
         </div>
 
         <div class="tabs-bar">
@@ -885,13 +1587,35 @@
 
                     <div class="notif-item bdsd-item" onclick="openDetail(this)"
                          data-title="Thông báo biến động số dư"
-                         data-content="TK 20xxx969|GD: -22,000VND 18/12/26 17:02 |SD: 179,472VND|ND: MOMO-CASHIN-0825667367-OQCIHCMRxFQn-162673915489">
+                         data-content="TK 20xxx969|GD: -22,000VND 18/12/26 17:02 |SD: 10,220,514VND|ND: MOMO-CASHIN-0825667367-OQCIHCMRxFQn-162673915489">
                         <div class="notif-title-row">
                             <div class="notif-title">Thông báo biến động số dư</div>
                             <span class="unread-dot"></span>
                         </div>
-                        <div class="notif-body">TK 20xxx969|GD: -22,000VND 18/12/26 17:02 |SD: 179,472VND|ND: MOMO-CASHIN-0825667367-OQCIHCMRxFQn-162673915489</div>
+                        <div class="notif-body">TK 20xxx969|GD: -22,000VND 18/12/26 17:02 |SD: 10,220,514VND|ND: MOMO-CASHIN-0825667367-OQCIHCMRxFQn-162673915489</div>
                         <div class="notif-time">17:02</div>
+                    </div>
+
+                    <div class="notif-item bdsd-item" onclick="openDetail(this)"
+                         data-title="Thông báo biến động số dư"
+                         data-content="TK 07xxx1591GD: +5,124,388VND 18/12/2026 16:01|SD:10,220,514VND|ND: HOAN TRA GD CREDIT 240718346331100100419578 408904XXXXXXX2901">
+                        <div class="notif-title-row">
+                            <div class="notif-title">Thông báo biến động số dư</div>
+                            <span class="unread-dot"></span>
+                        </div>
+                        <div class="notif-body">TK 07xxx1591GD: +5,124,388VND 18/12/2026 16:01|SD:10,220,514VND|ND: HOAN TRA GD CREDIT 240718346331100100419578 408904XXXXXXX2901</div>
+                        <div class="notif-time">16:01</div>
+                    </div>
+
+                    <div class="notif-item bdsd-item" onclick="openDetail(this)"
+                         data-title="Thông báo biến động số dư"
+                         data-content="TK 07xxx159|GD: +5,096,126VND 18/12/2026 15:56|SD:5,096,126VND|ND: HOAN TRA GD CREDIT 2407183463311001004381928 408904XXXXXXX2901">
+                        <div class="notif-title-row">
+                            <div class="notif-title">Thông báo biến động số dư</div>
+                            <span class="unread-dot"></span>
+                        </div>
+                        <div class="notif-body">TK 07xxx159|GD: +5,096,126VND 18/12/2026 15:56|SD:5,096,126VND|ND: HOAN TRA GD CREDIT 2407183463311001004381928 408904XXXXXXX2901</div>
+                        <div class="notif-time">15:56</div>
                     </div>
 
                     <div class="notif-item bdsd-item" onclick="openDetail(this)"
@@ -911,23 +1635,23 @@ Nội dung GD: Giao dịch chi tiêu tại ANTHROPIC* CLAUDE SUB">
 
                     <div class="notif-item bdsd-item" onclick="openDetail(this)"
                          data-title="Thông báo biến động số dư"
-                         data-content="TK 20xxx969|GD: -5,808,838VND 18/12/26 15:29 Phi 191,690VND|SD: 201,472VND|DEN: -635208417604|ND: RetailVisa-995754-222.22-USD-635208417604">
+                         data-content="TK 20xxx969|GD: -5,808,838VND 18/12/26 15:29 Phi 191,690VND|SD: 10,242,514VND|DEN: -635208417604|ND: RetailVisa-995754-222.22-USD-635208417604">
                         <div class="notif-title-row">
                             <div class="notif-title">Thông báo biến động số dư</div>
                             <span class="unread-dot"></span>
                         </div>
-                        <div class="notif-body">TK 20xxx969|GD: -5,808,838VND 18/12/26 15:29 Phi 191,690VND|SD: 201,472VND|DEN: -635208417604|ND: RetailVisa-995754-222.22-USD-63520841...</div>
+                        <div class="notif-body">TK 20xxx969|GD: -5,808,838VND 18/12/26 15:29 Phi 191,690VND|SD: 10,242,514VND|DEN: -635208417604|ND: RetailVisa-995754-222.22-USD-63520841...</div>
                         <div class="notif-time">15:29</div>
                     </div>
 
                     <div class="notif-item bdsd-item" onclick="openDetail(this)"
                          data-title="Thông báo biến động số dư"
-                         data-content="TK 20xxx969|GD: +6,050,000VND 18/12/26 15:20 |SD: 6,202,000VND|TU: LE LE MINH">
+                         data-content="TK 20xxx969|GD: +6,050,000VND 18/12/26 15:20 |SD: 16,243,042VND|TU: LE LE MINH">
                         <div class="notif-title-row">
                             <div class="notif-title">Thông báo biến động số dư</div>
                             <span class="unread-dot"></span>
                         </div>
-                        <div class="notif-body">TK 20xxx969|GD: +6,050,000VND 18/12/26 15:20 |SD: 6,202,000VND|TU: LE LE MINH</div>
+                        <div class="notif-body">TK 20xxx969|GD: +6,050,000VND 18/12/26 15:20 |SD: 16,243,042VND|TU: LE LE MINH</div>
                         <div class="notif-time">15:20</div>
                     </div>
                 </div>
@@ -957,24 +1681,53 @@ Nội dung GD: Giao dịch chi tiêu tại ANTHROPIC* CLAUDE SUB">
 </div>
 
 <script>
-    // Tự động cuộn slider vào giữa (thẻ MIC CARE) khi tải trang
-    window.addEventListener("DOMContentLoaded", () => {
+    // Tự động cuộn slider vào giữa (thẻ MB PRIORITY VISA SIGNATURE) khi tải trang
+    function centerBannerSlider() {
         const slider = document.getElementById("bannerSlider");
-        if (slider) {
-            const slides = slider.querySelectorAll(".banner-slide");
-            if (slides[1]) {
-                slider.scrollLeft = slides[1].offsetLeft - (slider.clientWidth - slides[1].clientWidth) / 2;
-            }
+        if (!slider) return;
+        const slides = slider.querySelectorAll(".banner-slide");
+        if (slides[1]) {
+            slider.style.scrollBehavior = "auto";
+            slider.scrollLeft = slides[1].offsetLeft - (slider.clientWidth - slides[1].clientWidth) / 2;
+            requestAnimationFrame(() => {
+                slider.style.scrollBehavior = "smooth";
+            });
         }
-    });
+    }
+    window.addEventListener("DOMContentLoaded", centerBannerSlider);
+    window.addEventListener("resize", centerBannerSlider);
 
-    // Ẩn / hiện số dư ở trang chủ (mặc định ẩn: *** ***)
-    let hidden = true;
-    const balanceVal = "179,472";
+    // Ẩn / hiện số dư (mặc định hiển thị 10,220,514 giống ảnh mẫu)
+    let hidden = false;
+    const balanceVal = "10,220,514";
+    const eyeSlashMarkup = `
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+        <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+        <line x1="2" y1="2" x2="22" y2="22"/>
+    `;
+    const eyeOpenMarkup = `
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3"/>
+    `;
     function toggleBalance() {
         hidden = !hidden;
         document.getElementById("balAmount").textContent = hidden ? "*** ***" : balanceVal;
-        document.getElementById("eyeBtn").className = hidden ? "fa-regular fa-eye eye-btn" : "fa-regular fa-eye-slash eye-btn";
+        document.getElementById("eyeIconSvg").innerHTML = hidden ? eyeOpenMarkup : eyeSlashMarkup;
+    }
+
+    // Mở rộng / thu gọn tiện ích nhanh khi bấm nút mũi tên đỏ
+    function toggleQuickExtra() {
+        const grid = document.getElementById("extraQuickGrid");
+        const btn = document.getElementById("expandBtn");
+        grid.classList.toggle("open");
+        btn.classList.toggle("expanded");
+    }
+
+    // Chuyển trạng thái active Bottom Nav
+    function setActiveNav(el) {
+        document.querySelectorAll(".bottom-nav .nav-item").forEach(n => n.classList.remove("active"));
+        el.classList.add("active");
     }
 
     // Chuyển màn Trang chủ -> Thông báo
