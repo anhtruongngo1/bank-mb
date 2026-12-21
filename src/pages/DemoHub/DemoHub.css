@@ -1,0 +1,373 @@
+.hub-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(254, 215, 170, 0.45) 0%, transparent 42%),
+    radial-gradient(circle at 88% 16%, rgba(254, 202, 202, 0.38) 0%, transparent 40%),
+    radial-gradient(circle at 50% 96%, rgba(187, 247, 208, 0.35) 0%, transparent 45%),
+    linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(28px + var(--safe-top)) 18px calc(36px + var(--safe-bottom));
+}
+
+.hub-container {
+  width: 100%;
+  max-width: 1020px;
+}
+
+.hub-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.hub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.hub-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.hub-title {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #0f172a;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.hub-subtitle {
+  font-size: 14.5px;
+  color: #475569;
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+.bank-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 860px) {
+  .bank-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin: 0 auto;
+    gap: 16px;
+  }
+}
+
+.bank-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+  position: relative;
+}
+
+.bank-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 42px rgba(15, 23, 42, 0.11);
+}
+
+.bank-card:active {
+  transform: scale(0.985);
+}
+
+.card-banner {
+  height: 126px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.banner-mb {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 224, 198, 0.75), transparent 50%),
+    linear-gradient(135deg, #fdf2e9 0%, #f8d8c8 55%, #f2c2b6 100%);
+}
+
+.banner-tech {
+  background:
+    radial-gradient(circle at 82% 24%, rgba(254, 215, 170, 0.7), transparent 48%),
+    linear-gradient(135deg, #5e3824 0%, #a95c32 45%, #f0c272 100%);
+}
+
+.banner-vcb {
+  background:
+    radial-gradient(circle at 86% 18%, rgba(154, 230, 110, 0.35), transparent 50%),
+    linear-gradient(135deg, #00542b 0%, #007a3d 60%, #1d9a48 100%);
+}
+
+.banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.bank-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 6px 12px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.status-ready {
+  background: rgba(16, 185, 129, 0.16);
+  color: #065f46;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-new {
+  background: rgba(255, 255, 255, 0.88);
+  color: #b91c1c;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+}
+
+.status-preview {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.banner-decor-text {
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 2;
+  opacity: 0.92;
+}
+
+.banner-mb .banner-decor-text {
+  color: #991b1b;
+}
+
+.banner-tech .banner-decor-text {
+  color: #fffbeb;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.banner-vcb .banner-decor-text {
+  color: #dcfce7;
+}
+
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.bank-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+
+.bank-desc {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.feature-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #334155;
+  background: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.hub-live-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.hub-live-bal-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.hub-live-bal-val {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.hub-live-tx-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.card-actions-stack {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-cta {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.card-cta:hover {
+  opacity: 0.93;
+}
+
+.card-cta:hover i {
+  transform: translateX(4px);
+}
+
+.card-admin-cta {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.card-admin-cta:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.cta-mb {
+  background: linear-gradient(90deg, #c92027, #e11d48);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(201, 32, 39, 0.24);
+}
+
+.cta-tech {
+  background: #111111;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(17, 17, 17, 0.2);
+}
+
+.cta-vcb {
+  background: linear-gradient(90deg, #007a3d, #16a34a);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 122, 61, 0.22);
+}
+
+.bank-card:hover .card-cta i {
+  transform: translateX(4px);
+}
+
+.card-cta i {
+  transition: transform 0.2s ease;
+}
+
+.hub-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hub-footer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
