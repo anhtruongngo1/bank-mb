@@ -7,11 +7,12 @@ import {
   formatMoneyInput,
   formatTechDateHeader,
   formatTechTxDisplay,
+  formatTpDateHeader,
+  formatTpTxLines,
   formatVcbTimeHeader,
   formatVcbTxContent,
   isoToDmy,
   loadBankData,
-  resetBankData,
   saveBankData
 } from '../../store/bankStore';
 import { setPageTheme } from '../../utils/theme';
@@ -171,16 +172,6 @@ export default function BankAdmin() {
     persist({ ...data, transactions: nextList }, 'Đã đổi thứ tự giao dịch');
   };
 
-  const handleResetDefault = () => {
-    if (!window.confirm(`Khôi phục toàn bộ dữ liệu mặc định cho ${meta.name}?`)) return;
-    const fresh = resetBankData(bankId);
-    setData(fresh);
-    setNameDraft(fresh.accountName || '');
-    setFormOpen(false);
-    setEditingId(null);
-    setSavedNotice('Đã khôi phục mặc định');
-  };
-
   const computeInitials = (fullName) => {
     const words = String(fullName || '')
       .trim()
@@ -247,6 +238,10 @@ export default function BankAdmin() {
     }
     if (bankId === 'vcb') {
       return `${formatVcbTimeHeader(form)}\n${formatVcbTxContent(form, data.accountNumber)}`;
+    }
+    if (bankId === 'tp') {
+      const tp = formatTpTxLines(form, data.accountNumber);
+      return `${formatTpDateHeader(form.date)}\n${tp.header}\n${tp.tk}\n${tp.psPrefix}${tp.psValue}\n${tp.sd}\n${tp.sdKhaDung}\n${tp.nd}\n${tp.soGd}`;
     }
     const techDisp = formatTechTxDisplay(form, data.accountNumber);
     return `${formatTechDateHeader(form.date)} • ${form.time}\n${techDisp.account}\n${techDisp.amount}\n${techDisp.balance}\n${techDisp.note}`;
@@ -345,6 +340,7 @@ export default function BankAdmin() {
             {bankId === 'vcb' && 'Tên mới sẽ hiển thị ngay trên thanh tên màu xanh neon ở Trang chủ VCB và khi đồng bộ giao dịch.'}
             {bankId === 'tech' && 'Tên mới sẽ cập nhật hồ sơ Techcombank, tự động gợi ý 2 chữ cái Avatar và đồng bộ vào biến động số dư.'}
             {bankId === 'mb' && 'Tên mới sẽ được dùng làm mặc định khi tạo giao dịch mới và có thể thay hàng loạt trong danh sách BĐSD MB.'}
+            {bankId === 'tp' && 'Tên mới sẽ hiển thị ngay dưới dòng Xin chào 👋 ở Trang chủ TPBank và đồng bộ vào Thông Báo Số Dư.'}
           </p>
         </section>
 
@@ -355,10 +351,6 @@ export default function BankAdmin() {
               <i className="fa-solid fa-wallet" style={{ color: meta.accent }} />
               <span>Số dư hiển thị &amp; Thông tin tài khoản</span>
             </div>
-            <button type="button" className="btn-danger-ghost" onClick={handleResetDefault}>
-              <i className="fa-solid fa-rotate-left" />
-              <span>Khôi phục mặc định</span>
-            </button>
           </div>
 
           <div className="admin-grid">
@@ -405,6 +397,20 @@ export default function BankAdmin() {
                   type="text"
                   value={data.rankLabel || 'Hạng Tiêu chuẩn'}
                   onChange={(e) => handleFieldUpdate('rankLabel', e.target.value)}
+                />
+              </div>
+            )}
+
+            {bankId === 'tp' && (
+              <div className="field-group">
+                <label htmlFor="tpPhone">Số điện thoại hiển thị</label>
+                <input
+                  id="tpPhone"
+                  className="field-input"
+                  type="text"
+                  value={data.phoneNumber || ''}
+                  placeholder="VD: 038 731 2331"
+                  onChange={(e) => handleFieldUpdate('phoneNumber', e.target.value)}
                 />
               </div>
             )}

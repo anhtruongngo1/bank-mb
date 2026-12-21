@@ -4,7 +4,7 @@
   --vcb-card-footer: #252e44;
   --vcb-lime: #c6f85c;
   --vcb-lime-bright: #d7ff64;
-  --vcb-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  --vcb-font: "Lexend", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
   background: linear-gradient(135deg, #0b1428 0%, #101c34 100%);
   display: flex;
@@ -191,13 +191,15 @@
 }
 
 .vcb-page .vcb-wordmark strong {
-  font-size: 21px;
-  font-weight: 800;
+  font-size: 21.5px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
 .vcb-page .vcb-wordmark span {
-  font-size: 20.5px;
-  font-weight: 600;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
 }
 
 .vcb-page .vcb-brand-icons {
@@ -282,9 +284,9 @@
   background: linear-gradient(90deg, #b8f362 0%, #d9ff64 100%);
   color: #0b1324;
   font-size: 13.5px;
-  font-weight: 800;
-  letter-spacing: -0.1px;
-  padding: 5px 14px 5px 22px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  padding: 5.5px 14px 5.5px 22px;
   border-radius: 999px;
   line-height: 1.2;
   white-space: nowrap;
@@ -295,8 +297,9 @@
   align-items: center;
   gap: 6px;
   padding-left: 22px;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
   color: #d8e1ee;
 }
 
@@ -311,8 +314,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 15.5px;
+  font-weight: 600;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
@@ -333,18 +336,19 @@
 }
 
 .vcb-page .vcb-info-label {
-  width: 96px;
-  font-size: 14px;
-  font-weight: 400;
-  color: #cbd5e1;
+  width: 98px;
+  font-size: 14.2px;
+  font-weight: 300;
+  letter-spacing: -0.2px;
+  color: #dbe4f0;
   flex-shrink: 0;
 }
 
 .vcb-page .vcb-info-val {
   font-size: 15.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: #ffffff;
-  letter-spacing: 0.9px;
+  letter-spacing: 1.7px;
   font-variant-numeric: tabular-nums;
   display: flex;
   align-items: center;
@@ -352,7 +356,7 @@
 }
 
 .vcb-page .vcb-info-val.bal-masked {
-  letter-spacing: 1.6px;
+  letter-spacing: 1.4px;
   font-size: 16px;
 }
 
@@ -387,7 +391,8 @@
   gap: 8px;
   color: #f1f5f9;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   cursor: pointer;
   background: none;
   border: none;
@@ -412,9 +417,9 @@
 
 .vcb-page .vcb-fav-title {
   font-size: 16.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: #ffffff;
-  letter-spacing: -0.2px;
+  letter-spacing: -0.35px;
 }
 
 .vcb-page .vcb-custom-btn {
@@ -425,7 +430,8 @@
   border: none;
   color: var(--vcb-lime);
   font-size: 14.5px;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -0.25px;
   cursor: pointer;
 }
 
@@ -462,10 +468,10 @@
 
 .vcb-page .vcb-fav-label {
   font-size: 13px;
-  font-weight: 400;
-  color: #e2e8f0;
+  font-weight: 300;
+  color: #e6edf7;
   line-height: 1.32;
-  letter-spacing: -0.1px;
+  letter-spacing: -0.25px;
 }
 
 /* Floating Ting Ting 50% Sticker on right */
@@ -651,9 +657,9 @@
 
 .vcb-page .vcb-notif-title {
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 600;
   color: #ffffff;
-  letter-spacing: -0.25px;
+  letter-spacing: -0.35px;
 }
 
 .vcb-page .vcb-notif-settings {
@@ -686,7 +692,8 @@
   background: transparent;
   color: #d6e4e0;
   font-size: 14.5px;
-  font-weight: 500;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   padding: 8px 14px;
   border-radius: 12px;
   cursor: pointer;
@@ -697,7 +704,7 @@
 .vcb-page .vcb-tab-pill.active {
   background: linear-gradient(90deg, #b8f56a 0%, #d8ff62 100%);
   color: #091426;
-  font-weight: 700;
+  font-weight: 600;
   box-shadow: 0 4px 12px rgba(190, 245, 96, 0.25);
 }
 
@@ -768,11 +775,11 @@
 }
 
 .vcb-page .vcb-bdsd-text {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 400;
   color: #f1f5f9;
-  line-height: 1.5;
-  letter-spacing: -0.1px;
+  line-height: 1.52;
+  letter-spacing: -0.25px;
   word-break: break-word;
   font-variant-numeric: tabular-nums;
 }

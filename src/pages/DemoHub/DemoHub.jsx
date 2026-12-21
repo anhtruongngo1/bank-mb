@@ -8,7 +8,7 @@ export default function DemoHub() {
   const [allData, setAllData] = useState(() => loadAllBankData());
 
   useEffect(() => {
-    setPageTheme('Bank App Demo Hub — MB · Techcombank · Vietcombank', '#f8fafc');
+    setPageTheme('Bank App Demo Hub — MB · Techcombank · Vietcombank · TPBank', '#f8fafc');
     setAllData(loadAllBankData());
   }, []);
 
@@ -168,6 +168,51 @@ export default function DemoHub() {
                   <i className="fa-solid fa-arrow-right" />
                 </Link>
                 <Link to="/admin/vcb" className="card-admin-cta">
+                  <i className="fa-solid fa-sliders" />
+                  <span>Quản trị BĐSD &amp; Số dư</span>
+                </Link>
+              </div>
+            </div>
+          </article>
+
+          {/* 4. TPBANK DEMO */}
+          <article className="bank-card">
+            <div className="card-banner banner-tp">
+              <div className="banner-top">
+                <div className="bank-logo-pill">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="15" fill="#4c1d95" />
+                    <polygon points="7,10 25,10 16,25" fill="#ff8a00" />
+                    <polygon points="12,13 20,13 16,20" fill="#4c1d95" />
+                  </svg>
+                  <span style={{ fontWeight: 800, fontSize: '14.5px', color: '#5b21b6' }}>TPBank</span>
+                </div>
+                <span className="status-chip status-new">
+                  <i className="fa-solid fa-star" /> Mới thêm
+                </span>
+              </div>
+              <div className="banner-decor-text">Chủ đề Giáng Sinh tím · Thông Báo Số Dư</div>
+            </div>
+            <div className="card-body">
+              <h2 className="bank-name">TP Demo</h2>
+              <p className="bank-desc">
+                Giao diện App TPBank chủ đề Giáng Sinh tím với số dư, 4 tiện ích kính mờ, danh mục dịch vụ và màn Thông Báo Số Dư/Cảnh Báo.
+              </p>
+
+              <div className="hub-live-summary">
+                <div>
+                  <span className="hub-live-bal-label">Chủ TK: {allData.tp.accountName}</span>
+                  <span className="hub-live-bal-val">{allData.tp.displayBalance} VND</span>
+                </div>
+                <span className="hub-live-tx-pill">{allData.tp.transactions.length} giao dịch</span>
+              </div>
+
+              <div className="card-actions-stack">
+                <Link to="/tp" className="card-cta cta-tp">
+                  <span>Mở TP Demo</span>
+                  <i className="fa-solid fa-arrow-right" />
+                </Link>
+                <Link to="/admin/tp" className="card-admin-cta">
                   <i className="fa-solid fa-sliders" />
                   <span>Quản trị BĐSD &amp; Số dư</span>
                 </Link>
