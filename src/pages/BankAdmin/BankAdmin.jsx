@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import {
   BANK_META,
+  VN_BANK_BINS,
   dmyToIso,
   formatMbTxContent,
   formatMoneyInput,
@@ -49,10 +50,14 @@ export default function BankAdmin() {
   const [form, setForm] = useState({
     date: getTodayDmy(),
     time: getNowHm(),
+    seconds: '32',
     type: 'out',
     amount: '',
     balanceAfter: '',
     senderName: '',
+    senderAccount: '',
+    senderBankBin: '970423',
+    refCode: '6353TPBVX2YMIT9E',
     receiverName: '',
     content: ''
   });
@@ -89,10 +94,14 @@ export default function BankAdmin() {
     setForm({
       date: getTodayDmy(),
       time: getNowHm(),
+      seconds: String(new Date().getSeconds()).padStart(2, '0'),
       type: 'out',
       amount: '',
       balanceAfter: data.displayBalance || '',
       senderName: data.accountName || '',
+      senderAccount: '',
+      senderBankBin: '970423',
+      refCode: `6353TPBV${Math.random().toString(36).slice(2, 10).toUpperCase()}`,
       receiverName: '',
       content: ''
     });
@@ -105,10 +114,14 @@ export default function BankAdmin() {
     setForm({
       date: tx.date || getTodayDmy(),
       time: tx.time || getNowHm(),
+      seconds: tx.seconds || '00',
       type: tx.type || 'out',
       amount: tx.amount || '',
       balanceAfter: tx.balanceAfter || '',
       senderName: tx.senderName || '',
+      senderAccount: tx.senderAccount || '',
+      senderBankBin: tx.senderBankBin || '970423',
+      refCode: tx.refCode || '6353TPBVX2YMIT9E',
       receiverName: tx.receiverName || '',
       content: tx.content || ''
     });
@@ -121,10 +134,14 @@ export default function BankAdmin() {
       id: editingId || `${bankId}-${Date.now()}`,
       date: form.date.trim() || getTodayDmy(),
       time: form.time.trim() || getNowHm(),
+      seconds: (form.seconds || '00').trim(),
       type: form.type,
       amount: form.amount.trim() || '0',
       balanceAfter: form.balanceAfter.trim() || '0',
       senderName: form.senderName.trim(),
+      senderAccount: (form.senderAccount || '').trim(),
+      senderBankBin: (form.senderBankBin || '').trim(),
+      refCode: (form.refCode || '').trim(),
       receiverName: form.receiverName.trim(),
       content: form.content.trim()
     };
@@ -598,6 +615,62 @@ export default function BankAdmin() {
                   />
                 </div>
               </div>
+
+              {bankId === 'vcb' && form.type === 'in' && (
+                <div className="admin-grid" style={{ marginBottom: '12px' }}>
+                  <div className="field-group">
+                    <label htmlFor="txSenderAcct">STK người chuyển đi</label>
+                    <input
+                      id="txSenderAcct"
+                      className="field-input"
+                      type="text"
+                      placeholder="VD: 10006274997"
+                      value={form.senderAccount}
+                      onChange={(e) => setForm((f) => ({ ...f, senderAccount: e.target.value }))}
+                    />
+                  </div>
+
+                  <div className="field-group">
+                    <label htmlFor="txBankBin">Mã BIN ngân hàng chuyển</label>
+                    <select
+                      id="txBankBin"
+                      className="field-input"
+                      value={form.senderBankBin}
+                      onChange={(e) => setForm((f) => ({ ...f, senderBankBin: e.target.value }))}
+                    >
+                      {VN_BANK_BINS.map((b) => (
+                        <option key={b.bin} value={b.bin}>
+                          {b.bin} — {b.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="field-group">
+                    <label htmlFor="txRefCode">Mã Ref &amp; Giây (ss)</label>
+                    <div className="date-combo">
+                      <input
+                        id="txRefCode"
+                        className="field-input"
+                        type="text"
+                        placeholder="6353TPBVX2YMIT9E"
+                        value={form.refCode}
+                        onChange={(e) => setForm((f) => ({ ...f, refCode: e.target.value }))}
+                      />
+                      <input
+                        className="field-input"
+                        type="text"
+                        maxLength={2}
+                        style={{ width: '54px', textAlign: 'center', flexShrink: 0 }}
+                        placeholder="32"
+                        title="Giây (ss)"
+                        value={form.seconds}
+                        onChange={(e) => setForm((f) => ({ ...f, seconds: e.target.value }))}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <div className="field-group">
                 <label htmlFor="txContent">Nội dung giao dịch</label>

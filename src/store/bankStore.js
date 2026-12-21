@@ -39,6 +39,21 @@ export const BANK_META = {
   }
 };
 
+export const VN_BANK_BINS = [
+  { bin: '970423', name: 'TPBank' },
+  { bin: '970422', name: 'MB Bank' },
+  { bin: '970407', name: 'Techcombank' },
+  { bin: '970436', name: 'Vietcombank' },
+  { bin: '970418', name: 'BIDV' },
+  { bin: '970415', name: 'VietinBank' },
+  { bin: '970416', name: 'ACB' },
+  { bin: '970432', name: 'VPBank' },
+  { bin: '970403', name: 'Sacombank' },
+  { bin: '970448', name: 'OCB' },
+  { bin: '970405', name: 'Agribank' },
+  { bin: '970441', name: 'VIB' }
+];
+
 export const DEFAULT_BANK_DATA = {
   mb: {
     displayBalance: '514',
@@ -287,17 +302,19 @@ export const DEFAULT_BANK_DATA = {
       },
       {
         id: 'vcb-4',
-        date: '20/12/2026',
-        time: '17:44',
-        seconds: '19',
-        dateTag: 'Hôm qua',
-        type: 'out',
-        amount: '5,000,000',
-        balanceAfter: '3,050,934',
-        senderName: 'NGO TAN ANH TRUONG',
-        receiverName: 'TRAN MINH QUAN',
-        content:
-          'Ref MBVCB.17631102418.7712KLPQWE9012AB.NGO TAN ANH TRUONG chuyen tien.CT tu 9779582159 NGO TAN ANH TRUONG toi 19036281920012 TRAN MINH QUAN tai TECHCOMBANK'
+        date: '19/12/2026',
+        time: '11:12',
+        seconds: '32',
+        dateTag: '19/12/2026',
+        type: 'in',
+        amount: '5,606,000',
+        balanceAfter: '7,012,934',
+        refCode: '6353TPBVX2YMIT9E',
+        senderAccount: '10006274997',
+        senderName: 'NGO TAN NHAN',
+        senderBankBin: '970423',
+        receiverName: 'NGO TAN ANH TRUONG',
+        content: 'Ngo Tan Nhan chuyen tien QR'
       }
     ]
   },
@@ -515,24 +532,56 @@ export function formatTechTxDisplay(tx, accountNumber) {
 
 /**
  * Build authentic VCB Digibank balance fluctuation notification text
+ * - Incoming (+): Ref <refCode>.<content>.<YYYYMMDD>.<HHMMSS>.<senderAccount>.<SENDER_NAME>.<senderBankBin>
+ * - Outgoing (-): Ref MBVCB.<...> (or raw Ref string if user starts with "Ref ")
  */
 export function formatVcbTxContent(tx, accountNumber) {
   const sign = tx.type === 'in' ? '+' : '-';
   const dashDate = String(tx.date || '').replace(/\//g, '-');
-  const timeFull = String(tx.time || '').includes(':') && String(tx.time).split(':').length === 2
-    ? `${tx.time}:${tx.seconds || '00'}`
-    : tx.time || '00:00:00';
-  let refText = (tx.content || '').trim();
-  if (!refText) {
-    if (tx.type === 'out' && tx.receiverName) {
-      refText = `Ref MBVCB.${tx.senderName || 'KHACH HANG'} chuyen tien toi ${tx.receiverName}`;
-    } else if (tx.type === 'in' && tx.senderName) {
-      refText = `Ref MBVCB.${tx.senderName} chuyen tien`;
-    }
-  } else if (!refText.toLowerCase().startsWith('ref ')) {
+  const rawTime = String(tx.time || '00:00').trim();
+  const timeParts = rawTime.split(':');
+  const hh = (timeParts[0] || '00').padStart(2, '0');
+  const mm = (timeParts[1] || '00').padStart(2, '0');
+  const ssNum = Number.parseInt(timeParts[2] ?? tx.seconds ?? '00', 10);
+  const ss = String(Number.isNaN(ssNum) ? 0 : ssNum).padStart(2, '0');
+  const timeFull = `${hh}:${mm}:${ss}`;
+
+  const rawContent = (tx.content || '').trim();
+  const base = `Số dư TK VCB ${accountNumber || '9779582159'} ${sign}${tx.amount || '0'} VND lúc ${dashDate} ${timeFull}. Số dư ${tx.balanceAfter || '0'} VND.`;
+
+  // If user explicitly entered a full raw Ref string, preserve it directly
+  if (rawContent.toLowerCase().startsWith('ref ')) {
+    return `${base} ${rawContent}`;
+  }
+
+  if (tx.type === 'in') {
+    const iso = dmyToIso(tx.date);
+    const yyyymmdd = iso ? iso.replace(/-/g, '') : '';
+    const refSecNum = Number.isNaN(ssNum) ? 0 : Math.max(0, ssNum - 1);
+    const hhmmss = `${hh}${mm}${String(refSecNum).padStart(2, '0')}`;
+    const refCode = (tx.refCode || '6353TPBVX2YMIT9E').trim();
+    const senderAcct = (tx.senderAccount || '').trim();
+    const senderUpper = (tx.senderName || '').trim().toUpperCase();
+    const bankBin = (tx.senderBankBin || '970423').trim();
+    const contentPart = rawContent || (senderUpper ? `${senderUpper} chuyen tien` : 'chuyen tien');
+
+    const segments = [refCode, contentPart];
+    if (yyyymmdd) segments.push(yyyymmdd);
+    segments.push(hhmmss);
+    if (senderAcct) segments.push(senderAcct);
+    if (senderUpper) segments.push(senderUpper);
+    if (bankBin) segments.push(bankBin);
+
+    return `${base} Ref ${segments.join('.')}`;
+  }
+
+  // Outgoing (-)
+  let refText = rawContent;
+  if (!refText && tx.receiverName) {
+    refText = `Ref MBVCB.${tx.senderName || 'KHACH HANG'} chuyen tien.CT tu ${accountNumber || '9779582159'} ${tx.senderName || ''} toi ${tx.receiverName}`.replace(/\s+/g, ' ').trim();
+  } else if (refText) {
     refText = `Ref ${refText}`;
   }
-  const base = `Số dư TK VCB ${accountNumber || '9779582159'} ${sign}${tx.amount || '0'} VND lúc ${dashDate} ${timeFull}. Số dư ${tx.balanceAfter || '0'} VND.`;
   return refText ? `${base} ${refText}` : base;
 }
 
