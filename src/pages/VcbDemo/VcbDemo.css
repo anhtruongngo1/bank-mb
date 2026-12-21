@@ -4,7 +4,7 @@
   --vcb-card-footer: #252e44;
   --vcb-lime: #c6f85c;
   --vcb-lime-bright: #d7ff64;
-  --vcb-font: "Lexend", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --vcb-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
 
   background: linear-gradient(135deg, #0b1428 0%, #101c34 100%);
   display: flex;
@@ -283,9 +283,9 @@
 .vcb-page .vcb-name-pill {
   background: linear-gradient(90deg, #b8f362 0%, #d9ff64 100%);
   color: #0b1324;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: -0.2px;
+  letter-spacing: -0.1px;
   padding: 5.5px 14px 5.5px 22px;
   border-radius: 999px;
   line-height: 1.2;
@@ -299,7 +299,7 @@
   padding-left: 22px;
   font-size: 13.5px;
   font-weight: 400;
-  letter-spacing: -0.2px;
+  letter-spacing: -0.1px;
   color: #d8e1ee;
 }
 
@@ -337,9 +337,9 @@
 
 .vcb-page .vcb-info-label {
   width: 98px;
-  font-size: 14.2px;
-  font-weight: 300;
-  letter-spacing: -0.2px;
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: -0.1px;
   color: #dbe4f0;
   flex-shrink: 0;
 }
@@ -348,7 +348,7 @@
   font-size: 15.5px;
   font-weight: 600;
   color: #ffffff;
-  letter-spacing: 1.7px;
+  letter-spacing: 0.7px;
   font-variant-numeric: tabular-nums;
   display: flex;
   align-items: center;
@@ -356,7 +356,7 @@
 }
 
 .vcb-page .vcb-info-val.bal-masked {
-  letter-spacing: 1.4px;
+  letter-spacing: 1.2px;
   font-size: 16px;
 }
 
@@ -416,10 +416,10 @@
 }
 
 .vcb-page .vcb-fav-title {
-  font-size: 16.5px;
+  font-size: 17px;
   font-weight: 600;
   color: #ffffff;
-  letter-spacing: -0.35px;
+  letter-spacing: -0.25px;
 }
 
 .vcb-page .vcb-custom-btn {
@@ -429,9 +429,9 @@
   background: none;
   border: none;
   color: var(--vcb-lime);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: -0.25px;
+  letter-spacing: -0.15px;
   cursor: pointer;
 }
 
@@ -467,11 +467,11 @@
 }
 
 .vcb-page .vcb-fav-label {
-  font-size: 13px;
-  font-weight: 300;
+  font-size: 13.5px;
+  font-weight: 400;
   color: #e6edf7;
   line-height: 1.32;
-  letter-spacing: -0.25px;
+  letter-spacing: -0.1px;
 }
 
 /* Floating Ting Ting 50% Sticker on right */
@@ -656,10 +656,10 @@
 }
 
 .vcb-page .vcb-notif-title {
-  font-size: 19px;
+  font-size: 19.5px;
   font-weight: 600;
   color: #ffffff;
-  letter-spacing: -0.35px;
+  letter-spacing: -0.25px;
 }
 
 .vcb-page .vcb-notif-settings {
@@ -691,9 +691,9 @@
   border: none;
   background: transparent;
   color: #d6e4e0;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 400;
-  letter-spacing: -0.25px;
+  letter-spacing: -0.15px;
   padding: 8px 14px;
   border-radius: 12px;
   cursor: pointer;
@@ -775,11 +775,11 @@
 }
 
 .vcb-page .vcb-bdsd-text {
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 400;
-  color: #f1f5f9;
-  line-height: 1.52;
-  letter-spacing: -0.25px;
+  color: #f8fafc;
+  line-height: 1.46;
+  letter-spacing: -0.15px;
   word-break: break-word;
   font-variant-numeric: tabular-nums;
 }
