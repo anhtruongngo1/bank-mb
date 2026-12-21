@@ -59,6 +59,8 @@ export default function BankAdmin() {
     senderBankBin: '970423',
     refCode: '6353TPBVX2YMIT9E',
     receiverName: '',
+    receiverAccount: '',
+    receiverBankName: 'BIDV',
     content: ''
   });
 
@@ -101,8 +103,10 @@ export default function BankAdmin() {
       senderName: data.accountName || '',
       senderAccount: '',
       senderBankBin: '970423',
-      refCode: `6353TPBV${Math.random().toString(36).slice(2, 10).toUpperCase()}`,
+      refCode: `MBVCB.${Date.now().toString().slice(-11)}.${Math.floor(100000 + Math.random() * 900000)}`,
       receiverName: '',
+      receiverAccount: '',
+      receiverBankName: 'BIDV',
       content: ''
     });
     setFormOpen(true);
@@ -121,8 +125,10 @@ export default function BankAdmin() {
       senderName: tx.senderName || '',
       senderAccount: tx.senderAccount || '',
       senderBankBin: tx.senderBankBin || '970423',
-      refCode: tx.refCode || '6353TPBVX2YMIT9E',
+      refCode: tx.refCode || (tx.type === 'in' ? '6353TPBVX2YMIT9E' : 'MBVCB.17632270434.895983'),
       receiverName: tx.receiverName || '',
+      receiverAccount: tx.receiverAccount || '',
+      receiverBankName: tx.receiverBankName || '',
       content: tx.content || ''
     });
     setFormOpen(true);
@@ -143,6 +149,8 @@ export default function BankAdmin() {
       senderBankBin: (form.senderBankBin || '').trim(),
       refCode: (form.refCode || '').trim(),
       receiverName: form.receiverName.trim(),
+      receiverAccount: (form.receiverAccount || '').trim(),
+      receiverBankName: (form.receiverBankName || '').trim(),
       content: form.content.trim()
     };
 
@@ -508,14 +516,32 @@ export default function BankAdmin() {
                     <button
                       type="button"
                       className={`type-btn${form.type === 'out' ? ' active-out' : ''}`}
-                      onClick={() => setForm((f) => ({ ...f, type: 'out' }))}
+                      onClick={() =>
+                        setForm((f) => ({
+                          ...f,
+                          type: 'out',
+                          refCode:
+                            bankId === 'vcb' && !String(f.refCode || '').startsWith('MBVCB')
+                              ? 'MBVCB.17632270434.895983'
+                              : f.refCode
+                        }))
+                      }
                     >
                       <i className="fa-solid fa-minus" /> Trừ tiền (-)
                     </button>
                     <button
                       type="button"
                       className={`type-btn${form.type === 'in' ? ' active-in' : ''}`}
-                      onClick={() => setForm((f) => ({ ...f, type: 'in' }))}
+                      onClick={() =>
+                        setForm((f) => ({
+                          ...f,
+                          type: 'in',
+                          refCode:
+                            bankId === 'vcb' && String(f.refCode || '').startsWith('MBVCB')
+                              ? '6353TPBVX2YMIT9E'
+                              : f.refCode || '6353TPBVX2YMIT9E'
+                        }))
+                      }
                     >
                       <i className="fa-solid fa-plus" /> Cộng tiền (+)
                     </button>
@@ -616,6 +642,58 @@ export default function BankAdmin() {
                 </div>
               </div>
 
+              {bankId === 'vcb' && form.type === 'out' && (
+                <div className="admin-grid" style={{ marginBottom: '12px' }}>
+                  <div className="field-group">
+                    <label htmlFor="txRecvAcct">STK người nhận</label>
+                    <input
+                      id="txRecvAcct"
+                      className="field-input"
+                      type="text"
+                      placeholder="VD: 8835916276"
+                      value={form.receiverAccount}
+                      onChange={(e) => setForm((f) => ({ ...f, receiverAccount: e.target.value }))}
+                    />
+                  </div>
+
+                  <div className="field-group">
+                    <label htmlFor="txRecvBank">Ngân hàng nhận</label>
+                    <input
+                      id="txRecvBank"
+                      className="field-input"
+                      type="text"
+                      placeholder="VD: BIDV, OCB, TECHCOMBANK"
+                      value={form.receiverBankName}
+                      onChange={(e) => setForm((f) => ({ ...f, receiverBankName: e.target.value }))}
+                    />
+                  </div>
+
+                  <div className="field-group">
+                    <label htmlFor="txOutRefCode">Mã Ref &amp; Giây (ss)</label>
+                    <div className="date-combo">
+                      <input
+                        id="txOutRefCode"
+                        className="field-input"
+                        type="text"
+                        placeholder="MBVCB.17632270434.895983"
+                        value={form.refCode}
+                        onChange={(e) => setForm((f) => ({ ...f, refCode: e.target.value }))}
+                      />
+                      <input
+                        className="field-input"
+                        type="text"
+                        maxLength={2}
+                        style={{ width: '54px', textAlign: 'center', flexShrink: 0 }}
+                        placeholder="28"
+                        title="Giây (ss)"
+                        value={form.seconds}
+                        onChange={(e) => setForm((f) => ({ ...f, seconds: e.target.value }))}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {bankId === 'vcb' && form.type === 'in' && (
                 <div className="admin-grid" style={{ marginBottom: '12px' }}>
                   <div className="field-group">
@@ -673,11 +751,25 @@ export default function BankAdmin() {
               )}
 
               <div className="field-group">
-                <label htmlFor="txContent">Nội dung giao dịch</label>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                  <label htmlFor="txContent">
+                    Nội dung giao dịch (nhập gì hiển thị nguyên nấy — để trống dùng mẫu mặc định)
+                  </label>
+                  {form.content && (
+                    <button
+                      type="button"
+                      className="btn-sync"
+                      style={{ padding: '4px 10px', fontSize: '11.5px' }}
+                      onClick={() => setForm((f) => ({ ...f, content: '' }))}
+                    >
+                      Xóa để dùng mặc định
+                    </button>
+                  )}
+                </div>
                 <textarea
                   id="txContent"
                   className="field-textarea"
-                  placeholder="Nhập nội dung chuyển khoản hoặc mã giao dịch..."
+                  placeholder="Để trống để tự động tạo theo mẫu ngân hàng, hoặc nhập nội dung bạn muốn hiển thị nguyên văn..."
                   value={form.content}
                   onChange={(e) => setForm((f) => ({ ...f, content: e.target.value }))}
                 />
