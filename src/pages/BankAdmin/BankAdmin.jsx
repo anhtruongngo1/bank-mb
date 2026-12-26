@@ -8,8 +8,6 @@ import {
   formatMoneyInput,
   formatTechDateHeader,
   formatTechTxDisplay,
-  formatTpDateHeader,
-  formatTpTxLines,
   formatVcbTimeHeader,
   formatVcbTxContent,
   isoToDmy,
@@ -264,10 +262,6 @@ export default function BankAdmin() {
     if (bankId === 'vcb') {
       return `${formatVcbTimeHeader(form)}\n${formatVcbTxContent(form, data.accountNumber)}`;
     }
-    if (bankId === 'tp') {
-      const tp = formatTpTxLines(form, data.accountNumber);
-      return `${formatTpDateHeader(form.date)}\n${tp.header}\n${tp.tk}\n${tp.psPrefix}${tp.psValue}\n${tp.sd}\n${tp.sdKhaDung}\n${tp.nd}\n${tp.soGd}`;
-    }
     const techDisp = formatTechTxDisplay(form, data.accountNumber);
     return `${formatTechDateHeader(form.date)} • ${form.time}\n${techDisp.account}\n${techDisp.amount}\n${techDisp.balance}\n${techDisp.note}`;
   }, [bankId, form, data.accountNumber]);
@@ -365,7 +359,6 @@ export default function BankAdmin() {
             {bankId === 'vcb' && 'Tên mới sẽ hiển thị ngay trên thanh tên màu xanh neon ở Trang chủ VCB và khi đồng bộ giao dịch.'}
             {bankId === 'tech' && 'Tên mới sẽ cập nhật hồ sơ Techcombank, tự động gợi ý 2 chữ cái Avatar và đồng bộ vào biến động số dư.'}
             {bankId === 'mb' && 'Tên mới sẽ được dùng làm mặc định khi tạo giao dịch mới và có thể thay hàng loạt trong danh sách BĐSD MB.'}
-            {bankId === 'tp' && 'Tên mới sẽ hiển thị ngay dưới dòng Xin chào 👋 ở Trang chủ TPBank và đồng bộ vào Thông Báo Số Dư.'}
           </p>
         </section>
 
@@ -422,20 +415,6 @@ export default function BankAdmin() {
                   type="text"
                   value={data.rankLabel || 'Hạng Tiêu chuẩn'}
                   onChange={(e) => handleFieldUpdate('rankLabel', e.target.value)}
-                />
-              </div>
-            )}
-
-            {bankId === 'tp' && (
-              <div className="field-group">
-                <label htmlFor="tpPhone">Số điện thoại hiển thị</label>
-                <input
-                  id="tpPhone"
-                  className="field-input"
-                  type="text"
-                  value={data.phoneNumber || ''}
-                  placeholder="VD: 038 731 2331"
-                  onChange={(e) => handleFieldUpdate('phoneNumber', e.target.value)}
                 />
               </div>
             )}

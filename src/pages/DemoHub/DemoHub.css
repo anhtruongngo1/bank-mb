@@ -67,11 +67,11 @@
 
 .bank-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .bank-grid {
     grid-template-columns: 1fr;
     max-width: 440px;
@@ -131,12 +131,6 @@
   background:
     radial-gradient(circle at 86% 18%, rgba(154, 230, 110, 0.35), transparent 50%),
     linear-gradient(135deg, #00542b 0%, #007a3d 60%, #1d9a48 100%);
-}
-
-.banner-tp {
-  background:
-    radial-gradient(circle at 84% 22%, rgba(255, 168, 76, 0.42), transparent 46%),
-    linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #9333ea 100%);
 }
 
 .banner-top {
@@ -203,10 +197,6 @@
 
 .banner-vcb .banner-decor-text {
   color: #dcfce7;
-}
-
-.banner-tp .banner-decor-text {
-  color: #f3e8ff;
 }
 
 .card-body {
@@ -350,12 +340,6 @@
   background: linear-gradient(90deg, #007a3d, #16a34a);
   color: #ffffff;
   box-shadow: 0 6px 16px rgba(0, 122, 61, 0.22);
-}
-
-.cta-tp {
-  background: linear-gradient(90deg, #6d28d9, #9333ea);
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.26);
 }
 
 .bank-card:hover .card-cta i {

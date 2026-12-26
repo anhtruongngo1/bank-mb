@@ -27,15 +27,6 @@ export const BANK_META = {
     accentLight: '#ecfdf5',
     demoRoute: '/vcb',
     accountPlaceholder: '9779582159'
-  },
-  tp: {
-    id: 'tp',
-    name: 'TP Demo',
-    bankName: 'TPBank',
-    accent: '#7c3aed',
-    accentLight: '#f5f3ff',
-    demoRoute: '/tp',
-    accountPlaceholder: '1000 6274 997'
   }
 };
 
@@ -324,64 +315,6 @@ export const DEFAULT_BANK_DATA = {
         content: ''
       }
     ]
-  },
-  tp: {
-    displayBalance: '3,679',
-    accountNumber: '1000 6274 997',
-    phoneNumber: '038 731 2331',
-    accountName: 'NGO TAN NHAN',
-    initials: 'NN',
-    transactions: [
-      {
-        id: 'tp-1',
-        date: '19/12/2026',
-        time: '19:48',
-        type: 'out',
-        amount: '596,653',
-        balanceAfter: '3,679',
-        senderName: 'NGO TAN NHAN',
-        receiverName: 'ANTHROPIC* CLAUDE SUB',
-        txCode: '000ZP03263530L69',
-        content: 'GIAO DICH THE 3427 TAI ANTHROPIC* CLAUDE SUB+14152360599US'
-      },
-      {
-        id: 'tp-2',
-        date: '19/12/2026',
-        time: '19:45',
-        type: 'in',
-        amount: '600,000',
-        balanceAfter: '600,332',
-        senderName: 'NGO TAN ANH TRUONG',
-        receiverName: 'NGO TAN NHAN',
-        txCode: '683V60226353A98E',
-        content: 'NGO TAN ANH TRUONG Chuyen tien'
-      },
-      {
-        id: 'tp-3',
-        date: '19/12/2026',
-        time: '11:12',
-        type: 'out',
-        amount: '5,606,000',
-        balanceAfter: '332',
-        senderName: 'NGO TAN NHAN',
-        receiverName: '',
-        txCode: '683V60026353ANR7',
-        isQr: true,
-        content: 'Ngo Tan Nhan chuyen tien QR'
-      },
-      {
-        id: 'tp-4',
-        date: '19/12/2026',
-        time: '10:50',
-        type: 'in',
-        amount: '5,606,000',
-        balanceAfter: '5,606,332',
-        senderName: 'NGO TAN ANH TRUONG',
-        receiverName: 'NGO TAN NHAN',
-        txCode: '683V59981204K12P',
-        content: 'NGO TAN ANH TRUONG chuyen tien'
-      }
-    ]
   }
 };
 
@@ -400,8 +333,7 @@ export function loadAllBankData() {
       tech: { ...clone(DEFAULT_BANK_DATA.tech), ...(parsed.tech || {}) },
       vcb: isOldVcbPlaceholder
         ? clone(DEFAULT_BANK_DATA.vcb)
-        : { ...clone(DEFAULT_BANK_DATA.vcb), ...(parsed.vcb || {}) },
-      tp: { ...clone(DEFAULT_BANK_DATA.tp), ...(parsed.tp || {}) }
+        : { ...clone(DEFAULT_BANK_DATA.vcb), ...(parsed.vcb || {}) }
     };
   } catch {
     return clone(DEFAULT_BANK_DATA);
@@ -617,59 +549,4 @@ export function formatVcbTxContent(tx, accountNumber) {
 export function formatVcbTimeHeader(tx) {
   const prefix = tx.dateTag || tx.date || '';
   return `${prefix} • ${tx.time || ''}`;
-}
-
-/**
- * TPBank formatters
- */
-export function formatTpDots(value) {
-  return String(value || '0').replace(/,/g, '.');
-}
-
-export function formatTpMaskedAccount(accountNumber) {
-  const clean = String(accountNumber || '10006274997').replace(/\s+/g, '');
-  if (clean.length <= 4) return clean;
-  return `xxxx${clean.slice(4)}`;
-}
-
-export function formatTpDateHeader(dmy) {
-  const parts = String(dmy || '').split('/');
-  if (parts.length !== 3) return dmy;
-  const day = parseInt(parts[0], 10);
-  const month = parseInt(parts[1], 10);
-  const year = parseInt(parts[2], 10);
-  if (Number.isNaN(day) || Number.isNaN(month) || Number.isNaN(year)) return dmy;
-  const dt = new Date(year, month - 1, day);
-  const weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-  return `${weekdays[dt.getDay()]}, ${dmy}`;
-}
-
-export function formatTpTxLines(tx, accountNumber) {
-  const shortDate = String(tx.date || '').replace(/\/20(\d{2})$/, '/$1');
-  const sign = tx.type === 'in' ? '+' : '-';
-  const isoDate = dmyToIso(tx.date) || tx.date;
-  let note = (tx.content || '').trim();
-  if (!note) {
-    if (tx.type === 'in' && tx.senderName && tx.senderName.trim()) {
-      note = `${tx.senderName.trim()} Chuyen tien`;
-    } else if (tx.type === 'out' && tx.senderName && tx.senderName.trim()) {
-      note = `${tx.senderName.trim()} chuyen tien`;
-    } else if (tx.receiverName && tx.receiverName.trim()) {
-      note = `Chuyen tien den ${tx.receiverName.trim()}`;
-    }
-  }
-  const soGd = tx.txCode || `683V${String(tx.id || '60226353A98E').replace(/\D/g, '').slice(-8).padStart(8, '60226353')}A98E`;
-  return {
-    header: `(TPBank): ${shortDate};${tx.time || ''}`,
-    tk: `TK: ${formatTpMaskedAccount(accountNumber)}`,
-    psPrefix: 'PS:',
-    psValue: `${sign}${formatTpDots(tx.amount)}VND`,
-    isPositive: tx.type === 'in',
-    sd: `SD: ${formatTpDots(tx.balanceAfter)}VND`,
-    sdKhaDung: `SD KHA DUNG: ${formatTpDots(tx.balanceAfter)}VND`,
-    nd: `ND: ${note}`,
-    soGd: `SO GD: ${soGd}`,
-    footerTime: `${isoDate} ${tx.time || ''}`,
-    showQr: Boolean(tx.isQr || note.toLowerCase().includes('qr'))
-  };
 }
